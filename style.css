@@ -1432,3 +1432,262 @@ img {
         box-sizing: border-box;
     }
 }
+
+/* =========================================
+   IDENTIDADE VISUAL DEFINITIVA
+   MARYLELIN LELINSKY
+   VINHO #551029
+========================================= */
+
+:root {
+    --vinho: #551029;
+    --vinho-claro: #71334C;
+    --vinho-escuro: #35101F;
+    --rosa-antigo: #D8BFC7;
+    --creme: #F7F2EB;
+    --bege: #E6D8C8;
+    --texto: #382B2D;
+    --dourado: #B99A62;
+}
+
+/* =========================================
+   INÍCIO
+========================================= */
+
+body {
+    color: var(--texto);
+}
+
+.canvas-site .brand-text h1 {
+    color: var(--vinho);
+}
+
+.canvas-site .nav-menu a {
+    color: var(--vinho);
+    border-color: rgba(85,16,41,0.65);
+}
+
+.canvas-site .nav-menu a:hover {
+    background: var(--vinho);
+    color: #FFFFFF;
+}
+
+.canvas-site .hero-box h2 {
+    color: var(--vinho);
+}
+
+.canvas-site .btn-pill {
+    color: var(--vinho);
+    border-color: var(--vinho);
+}
+
+.canvas-site .btn-pill:hover {
+    background: var(--vinho);
+    color: #FFFFFF;
+}
+
+/* RODAPÉ INICIAL */
+
+.site-footer {
+    background: var(--vinho-escuro);
+    color: var(--dourado);
+    border-top: 2px solid var(--vinho);
+}
+
+.site-footer h3 {
+    color: var(--dourado);
+}
+
+.site-footer p,
+.site-footer .footer-socials a {
+    color: #F5E9E9;
+}
+
+.site-footer .footer-socials a:hover {
+    color: var(--rosa-antigo);
+}
+
+.site-footer .footer-copy {
+    color: #C5AAB3;
+}
+
+/* =========================================
+   ATELIER E CONCURSOS
+========================================= */
+
+.atelier-page {
+    background: var(--creme);
+    color: var(--texto);
+}
+
+.atelier-page .atelier-header {
+    background: #F1E5E5;
+    border-bottom: 1px solid rgba(85,16,41,0.25);
+}
+
+.atelier-page .atelier-brand {
+    color: var(--vinho);
+}
+
+.atelier-page .atelier-nav a {
+    color: var(--vinho);
+    border-color: rgba(85,16,41,0.4);
+}
+
+.atelier-page .atelier-nav a:hover {
+    background: var(--vinho);
+    color: #FFFFFF;
+}
+
+.atelier-page .atelier-small-title {
+    color: var(--vinho-claro);
+}
+
+.atelier-page .atelier-intro h1,
+.atelier-page .artwork h2,
+.atelier-page .atelier-end h2 {
+    color: var(--vinho);
+}
+
+.atelier-page .atelier-decoration,
+.atelier-page .atelier-end > div {
+    color: var(--dourado);
+}
+
+.atelier-page .atelier-description,
+.atelier-page .atelier-end p {
+    color: #684C54;
+}
+
+.atelier-page .atelier-signature {
+    color: var(--vinho-claro);
+}
+
+.atelier-page .artwork {
+    border-color: rgba(85,16,41,0.2);
+}
+
+.atelier-page .artwork img {
+    background: #EADDE0;
+}
+
+.atelier-page .artwork p {
+    color: #80616C;
+}
+
+.atelier-page .atelier-end {
+    background: #EDE0E2;
+    border-top: 1px solid rgba(85,16,41,0.2);
+}
+
+.atelier-page .atelier-back {
+    color: var(--vinho);
+    border-color: var(--vinho);
+}
+
+.atelier-page .atelier-back:hover {
+    background: var(--vinho);
+    color: #FFFFFF;
+}
+
+.atelier-page .atelier-footer {
+    background: var(--vinho-escuro);
+    color: #E6C9D2;
+}
+
+/* =========================================
+   LIVROS
+========================================= */
+
+.books-page {
+    background: var(--creme);
+    color: var(--texto);
+}
+
+.books-page .btn-pill {
+    color: var(--vinho);
+    border-color: var(--vinho);
+}
+
+.books-page .books-header h1,
+.books-page .book-detail-card h2 {
+    color: var(--vinho);
+}
+
+.books-page .book-detail-card {
+    border-color: #E5D9CC;
+}
+
+.books-page .btn-buy {
+    background: var(--vinho);
+    color: #FFFFFF;
+    transition: background 0.3s;
+}
+
+.books-page .btn-buy:hover {
+    background: var(--vinho-claro);
+}
+
+.books-page .goodreads-box a {
+    color: var(--vinho);
+    border-color: var(--vinho);
+}
+
+/* =========================================
+   SOBRE
+========================================= */
+
+.sobre-page {
+    background: var(--creme);
+    color: var(--texto);
+}
+
+.sobre-page .btn-pill {
+    color: var(--vinho);
+    border-color: var(--vinho);
+}
+
+.sobre-page .sobre-text {
+    border-color: #E5D9CC;
+}
+
+.sobre-page .sobre-text h1 {
+    color: var(--vinho);
+}
+
+/* =========================================
+   CONTACTO
+========================================= */
+
+.contacto-page {
+    background: var(--creme);
+    color: var(--texto);
+}
+
+.contacto-page .btn-pill {
+    color: var(--vinho);
+    border-color: var(--vinho);
+}
+
+.contacto-page .contacto-card {
+    border-color: #E5D9CC;
+}
+
+.contacto-page .contacto-card h1 {
+    color: var(--vinho);
+}
+
+.contacto-page .contacto-email a {
+    color: var(--vinho);
+    border-color: var(--rosa-antigo);
+}
+
+.contacto-page .contacto-socials a {
+    color: var(--vinho);
+    border-color: var(--rosa-antigo);
+}
+
+.contacto-page .contacto-socials a:hover {
+    background: var(--vinho);
+    color: #FFFFFF;
+}
