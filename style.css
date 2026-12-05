@@ -1089,3 +1089,472 @@ main,
         padding: 32px 16px;
     }
 }
+/* =====================================================
+   MARYLELIN LELINSKY
+   NOVO TEMPLATE — ROYALCORE ROMÂNTICO
+   ===================================================== */
+
+:root {
+    --royal-vinho: #551029;
+    --royal-escuro: #35101F;
+    --royal-rosa: #D8BFC7;
+    --royal-creme: #F7F2EB;
+    --royal-dourado: #B99A62;
+}
+
+/* FUNDO E MOLDURA */
+
+html {
+    background: var(--royal-escuro);
+}
+
+body {
+    background: transparent;
+}
+
+body::before {
+    background-color: var(--royal-escuro);
+    background-image:
+        linear-gradient(
+            rgba(53, 16, 31, 0.18),
+            rgba(53, 16, 31, 0.18)
+        ),
+        url("images/Fundo-rosas.png");
+    background-repeat: repeat;
+    background-position: center top;
+    background-size: 620px auto;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.canvas-site {
+    width: min(100% - 44px, 1450px);
+    min-height: 880px;
+    min-height: 100svh;
+    margin: 22px auto;
+    padding: 28px clamp(18px, 5vw, 75px) 55px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 35px;
+
+    background-image:
+        linear-gradient(
+            rgba(247, 242, 235, 0.88),
+            rgba(247, 242, 235, 0.83)
+        ),
+        url("images/hero.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border: 1px solid var(--royal-dourado);
+    outline: 1px solid rgba(185, 154, 98, 0.45);
+    outline-offset: -9px;
+
+    box-shadow: 0 15px 55px rgba(0, 0, 0, 0.30);
+}
+
+/* CABEÇALHO */
+
+.header {
+    gap: 48px;
+}
+
+/* MENU ELEGANTE */
+
+.nav-menu {
+    order: 1;
+    gap: 13px;
+    padding: 14px 5px 17px;
+    border-bottom: 1px solid rgba(185, 154, 98, 0.65);
+}
+
+.nav-menu a {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    color: var(--royal-vinho);
+    font-size: 0.77rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-menu a:hover {
+    background: transparent;
+    color: var(--royal-dourado);
+    transform: translateY(-2px);
+}
+
+.nav-menu > span {
+    color: var(--royal-dourado);
+    font-size: 0.75rem;
+}
+
+/* IDENTIDADE E NOME */
+
+.brand-text {
+    order: 2;
+    gap: 0;
+}
+
+.brand-overline {
+    margin-bottom: 13px;
+    color: var(--royal-dourado);
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.brand-text h1 {
+    color: var(--royal-vinho);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 1px rgba(185, 154, 98, 0.15);
+}
+
+/* ORNAMENTO */
+
+.brand-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 15px;
+
+    color: var(--royal-dourado);
+    font-size: 2rem;
+}
+
+.brand-ornament span {
+    width: 75px;
+    height: 1px;
+    background: var(--royal-dourado);
+}
+
+/* ASSINATURA E SELO */
+
+.brand-signature-row {
+    gap: 35px;
+    margin-top: 12px;
+}
+
+.brand-signature {
+    width: 210px;
+    height: 115px;
+    object-fit: contain;
+}
+
+.brand-header-seal {
+    width: 155px;
+    height: 155px;
+    object-fit: contain;
+}
+
+/* ÁREA CENTRAL */
+
+.hero {
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0 15px;
+    padding: 30px 15px;
+}
+
+.hero-box {
+    position: relative;
+    width: min(100%, 650px);
+    max-width: 650px;
+    padding: 48px 45px 35px;
+
+    border: 1px solid var(--royal-dourado);
+    border-radius: 0;
+
+    outline: 1px solid rgba(185, 154, 98, 0.55);
+    outline-offset: -8px;
+
+    background: rgba(255, 249, 241, 0.91);
+    box-shadow: 0 12px 35px rgba(53, 16, 31, 0.12);
+
+    text-align: center;
+}
+
+.hero-eyebrow {
+    color: var(--royal-dourado);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    line-height: 1.8;
+}
+
+.hero-divider {
+    margin: 15px 0;
+    color: var(--royal-dourado);
+    font-size: 2rem;
+}
+
+.hero-box h2 {
+    margin: 0 0 20px;
+    color: var(--royal-vinho);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.3rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.12;
+}
+
+.hero-description {
+    max-width: 420px;
+    margin: 0 auto 28px;
+    color: #684C54;
+    font-size: 1.2rem;
+    line-height: 1.65;
+}
+
+/* CONVITE PARA O ATELIER */
+
+.btn-pill {
+    padding: 15px 30px;
+    border: 1px solid var(--royal-dourado);
+    border-radius: 0;
+    background: var(--royal-vinho);
+
+    color: var(--royal-creme);
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.btn-pill span {
+    margin-left: 9px;
+    color: var(--royal-dourado);
+}
+
+.btn-pill:hover {
+    background: var(--royal-escuro);
+    color: var(--royal-creme);
+    transform: translateY(-3px);
+}
+
+.hero-bottom-ornament {
+    margin-top: 27px;
+    color: var(--royal-dourado);
+    font-size: 1.8rem;
+}
+
+/* RODAPÉ */
+
+.site-footer {
+    margin-top: 22px;
+    padding: 40px 20px 30px;
+    border-top: 1px solid var(--royal-dourado);
+    background: rgba(53, 16, 31, 0.97);
+}
+
+.footer-ornament {
+    margin-bottom: 12px;
+    color: var(--royal-dourado);
+    font-size: 2rem;
+}
+
+.site-footer h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+.site-footer p {
+    color: #F5E9E9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+}
+
+.site-footer p a {
+    color: var(--royal-rosa);
+    text-decoration: none;
+}
+
+.site-footer p a:hover {
+    color: var(--royal-dourado);
+}
+
+.footer-socials {
+    font-size: 0.75rem;
+}
+
+.footer-socials a {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1.5px;
+}
+
+.footer-socials span {
+    color: var(--royal-dourado);
+}
+
+.footer-copy {
+    color: var(--royal-rosa);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+}
+
+/* TABLETS */
+
+@media screen and (max-width: 900px) {
+
+    .canvas-site {
+        min-height: 100svh;
+        padding: 25px 22px 40px;
+    }
+
+    .header {
+        gap: 35px;
+    }
+
+    .brand-signature {
+        width: 180px;
+    }
+
+    .brand-header-seal {
+        width: 135px;
+        height: 135px;
+    }
+
+}
+
+/* TELEMÓVEIS */
+
+@media screen and (max-width: 600px) {
+
+    .canvas-site {
+        width: calc(100% - 20px);
+        min-height: 100svh;
+        margin: 10px auto;
+        padding: 22px 13px 30px;
+        gap: 20px;
+        outline-offset: -6px;
+    }
+
+    .header {
+        gap: 32px;
+    }
+
+    .nav-menu {
+        gap: 5px 8px;
+        padding: 12px 3px 15px;
+    }
+
+    .nav-menu a {
+        padding: 7px 5px;
+        font-size: 0.61rem;
+        letter-spacing: 1px;
+    }
+
+    .nav-menu > span {
+        font-size: 0.58rem;
+    }
+
+    .brand-overline {
+        font-size: 0.58rem;
+        letter-spacing: 3px;
+    }
+
+    .brand-text h1 {
+        font-size: clamp(2.15rem, 9vw, 3rem);
+        letter-spacing: 0;
+    }
+
+    .brand-ornament {
+        font-size: 1.6rem;
+    }
+
+    .brand-ornament span {
+        width: 45px;
+    }
+
+    .brand-signature-row {
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .brand-signature {
+        width: 125px;
+        height: 95px;
+    }
+
+    .brand-header-seal {
+        width: 115px;
+        height: 115px;
+    }
+
+    .hero {
+        margin: 5px 0;
+        padding: 15px 5px;
+    }
+
+    .hero-box {
+        padding: 40px 22px 28px;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.58rem;
+        letter-spacing: 2px;
+    }
+
+    .hero-box h2 {
+        font-size: 2.15rem;
+    }
+
+    .hero-description {
+        font-size: 1.1rem;
+    }
+
+    .btn-pill {
+        padding: 13px 19px;
+        font-size: 0.68rem;
+        letter-spacing: 1px;
+    }
+
+    .site-footer {
+        margin-top: 10px;
+        padding: 35px 15px 25px;
+    }
+
+}
+
+/* ECRÃS MUITO PEQUENOS */
+
+@media screen and (max-width: 380px) {
+
+    .brand-text h1 {
+        font-size: 2rem;
+    }
+
+    .brand-signature {
+        width: 105px;
+    }
+
+    .brand-header-seal {
+        width: 100px;
+        height: 100px;
+    }
+
+    .hero-box {
+        padding: 35px 16px 25px;
+    }
+
+    .hero-box h2 {
+        font-size: 1.9rem;
+    }
+
+}
