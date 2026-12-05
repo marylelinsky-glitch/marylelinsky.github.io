@@ -1265,3 +1265,39 @@ section,
 .sobre-page .btn-voltar {
     color: #551029 !important;
 }
+
+/* =========================================
+   PÁGINA CONTACTO: TEXTO EM CREME
+   ========================================= */
+
+.contacto-page h1,
+.contacto-page h2,
+.contacto-page h3,
+.contacto-page p,
+.contacto-page a,
+.contacto-page li,
+.contacto-page strong,
+.contacto-page span {
+    color: #F7EBDD !important;
+}
+
+/* Email */
+.contacto-page a[href^="mailto:"] {
+    color: #F7EBDD !important;
+    border-color: #F7EBDD !important;
+}
+
+/* Botões das redes sociais */
+.contacto-page .btn-social,
+.contacto-page .social-links a {
+    color: #F7EBDD !important;
+    border-color: #F7EBDD !important;
+    background: transparent !important;
+}
+
+/* Efeito ao passar o rato */
+.contacto-page .btn-social:hover,
+.contacto-page .social-links a:hover {
+    color: #551029 !important;
+    background: #F7EBDD !important;
+}
