@@ -1283,3 +1283,27 @@ main {
     width: 65px;
     height: 65px;
 }
+
+/* =========================================
+   FUNDO DE LIBÉLULAS
+   Todas as páginas, excepto a página inicial
+========================================= */
+
+body.pagina-interior {
+    background-color: #fff;
+    background-image: url("images/fundo-libelula.png");
+    background-repeat: repeat;
+    background-position: center top;
+    background-size: 620px auto;
+    background-attachment: fixed;
+}
+
+/* Fundos transparentes para mostrar o padrão */
+
+body.pagina-interior .books-page,
+body.pagina-interior .sobre-page,
+body.pagina-interior .contacto-page,
+body.pagina-interior .atelier-page,
+body.pagina-interior .concursos-page {
+    background: transparent;
+}
