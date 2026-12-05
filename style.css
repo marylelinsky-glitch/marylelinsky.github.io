@@ -1307,3 +1307,49 @@ body.pagina-interior .atelier-page,
 body.pagina-interior .concursos-page {
     background: transparent;
 }
+/* =========================================
+   FUNDO DE LIBÉLULAS
+   Páginas interiores com leitura confortável
+========================================= */
+
+body.pagina-interior {
+    /* Camada escura por cima do padrão para manter o contraste do texto */
+    background:
+        linear-gradient(
+            180deg,
+            rgba(22, 10, 19, 0.78),
+            rgba(16, 10, 16, 0.86)
+        ),
+        url("images/fundo-libelula.png") center top / 520px auto repeat,
+        var(--ink);
+    background-attachment: scroll, fixed, scroll;
+}
+
+/* Em telemóveis, background-attachment: fixed pode causar bugs de scroll/largura */
+@media (max-width: 768px) {
+    body.pagina-interior {
+        background-attachment: scroll;
+        background-size: 380px auto;
+    }
+}
+
+/* Fundos transparentes para mostrar o padrão */
+body.pagina-interior .books-page,
+body.pagina-interior .sobre-page,
+body.pagina-interior .contacto-page,
+body.pagina-interior .atelier-page,
+body.pagina-interior .concursos-page {
+    background: transparent;
+}
+
+/* Prevenção extra de transbordo horizontal em grelhas e cartões */
+.books-page,
+.sobre-page,
+.contacto-page,
+.atelier-page,
+.concursos-page,
+.books-grid-detailed,
+.atelier-gallery {
+    max-width: 100%;
+    overflow-x: clip;
+}
