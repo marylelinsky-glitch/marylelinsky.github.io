@@ -1214,3 +1214,49 @@ main {
     }
 
 }
+
+/* =========================================================
+   SÍMBOLO FLORAL NA CAIXA CENTRAL DA PÁGINA INICIAL
+========================================================= */
+
+.hero-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 12px 0 18px;
+
+    color: var(--gold);
+}
+
+.hero-bottom-ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 21px;
+
+    color: var(--gold);
+}
+
+.hero-symbol {
+    display: block;
+
+    width: 43px;
+    height: 43px;
+
+    object-fit: contain;
+
+    overflow: visible;
+}
+
+/* Adaptação para telemóveis */
+
+@media (max-width: 650px) {
+
+    .hero-symbol {
+        width: 39px;
+        height: 39px;
+    }
+
+}
