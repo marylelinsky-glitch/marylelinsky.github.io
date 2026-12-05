@@ -1933,3 +1933,41 @@ section,
         padding: 12px 21px;
     }
 }
+/* FUNDO GERAL DO SITE */
+html,
+body {
+    min-height: 100%;
+    background-color: #741b38;
+}
+
+body {
+    background-image: url("images/fundo-rosas.jpeg");
+    background-repeat: repeat;
+    background-position: center top;
+    background-size: 620px 620px;
+    background-attachment: fixed;
+}
+
+/* Páginas internas transparentes */
+.sobre-page,
+.contacto-page,
+.atelier-page {
+    background-color: transparent !important;
+}
+
+/* Cartões com boa legibilidade */
+.sobre-text,
+.contacto-card,
+.book-detail-card,
+.book-card {
+    background-color: rgba(255, 241, 220, 0.94);
+    color: #57172d;
+}
+
+/* Ajuste para telemóveis */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+        background-size: 420px 420px;
+    }
+}
