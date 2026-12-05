@@ -1,4 +1,3 @@
-
 /* =========================================================
    MARYLELIN LELINSKY
    DARK ROYALCORE — GOTHIC EDITORIAL
@@ -11,24 +10,16 @@
     --plum: #321323;
     --wine: #591d37;
     --wine-light: #7d3b55;
-
     --gold: #b89a65;
     --gold-light: #ddc89b;
-
     --ivory: #eee5d9;
     --muted: #c3b4b1;
-
     --line: rgba(184,154,101,.48);
     --panel: rgba(25,15,24,.92);
-
     --shadow: 0 18px 55px rgba(0,0,0,.38);
 }
 
-
-/* =========================================================
-   RESET E BASE
-========================================================= */
-
+/* RESET E BASE */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -44,22 +35,10 @@ html {
 body {
     min-height: 100vh;
     overflow-x: hidden;
-
     color: var(--ivory);
-
     background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            rgba(89,29,55,.28),
-            transparent 55%
-        ),
-        linear-gradient(
-            145deg,
-            #100a10,
-            #1d101b 55%,
-            #100a10
-        );
-
+        radial-gradient(ellipse at 50% 0%, rgba(89,29,55,.28), transparent 55%),
+        linear-gradient(145deg, #100a10, #1d101b 55%, #100a10);
     font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
@@ -70,12 +49,7 @@ img {
 
 a {
     color: inherit;
-
-    transition:
-        color .25s ease,
-        background .25s ease,
-        border-color .25s ease,
-        transform .25s ease;
+    transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
 }
 
 .canvas-site,
@@ -83,98 +57,66 @@ a {
 .sobre-page,
 .contacto-page,
 .atelier-page,
+.concursos-page,
 main {
     background-color: transparent;
 }
 
-
-/* =========================================================
-   PÁGINA INICIAL
-========================================================= */
-
+/* PÁGINA INICIAL */
 .canvas-site {
     position: relative;
     isolation: isolate;
-
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
     width: min(100% - 34px, 1500px);
-
     min-height: 100vh;
     min-height: 100svh;
-
     margin: 17px auto;
-
-    padding: 25px clamp(18px, 5vw, 72px) 25px;
-
+    padding: 25px clamp(18px, 5vw, 72px);
     border: 1px solid var(--line);
-
     box-shadow: var(--shadow);
-
     background:
-        linear-gradient(
-            180deg,
-            rgba(13,8,14,.84),
-            rgba(20,10,18,.76)
-        ),
+        linear-gradient(180deg, rgba(13,8,14,.84), rgba(20,10,18,.76)),
         url("images/hero.png") center/cover no-repeat,
         var(--ink);
 }
 
 .canvas-site::before {
     content: "";
-
     position: absolute;
     inset: 9px;
     z-index: -1;
-
     border: 1px solid rgba(184,154,101,.22);
-
     pointer-events: none;
 }
 
-
-/* =========================================================
-   MENU
-========================================================= */
-
+/* MENU */
 .header {
     display: flex;
     flex-direction: column;
     align-items: center;
-
     gap: clamp(24px, 4vh, 42px);
 }
 
 .nav-menu {
     order: 1;
-
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-
     gap: 8px 15px;
-
     width: 100%;
-
     padding: 12px 0 17px;
-
     border-bottom: 1px solid var(--line);
 }
 
 .nav-menu a {
     padding: 8px 7px;
-
     color: var(--ivory);
-
     text-decoration: none;
     text-transform: uppercase;
-
     font: 400 .72rem 'Cinzel', serif;
-
     letter-spacing: 1.8px;
 }
 
@@ -188,55 +130,37 @@ main {
     font-size: .7rem;
 }
 
-
-/* =========================================================
-   NOME, LIBELINHA E ASSINATURA
-========================================================= */
-
+/* NOME, LIBELINHA E ASSINATURA */
 .brand-text {
     order: 2;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-
     width: 100%;
-
     text-align: center;
 }
 
 .brand-overline {
     margin-bottom: 8px;
-
     color: var(--gold);
-
     font: 400 .72rem 'Cinzel', serif;
-
     letter-spacing: 4px;
     text-transform: uppercase;
 }
 
 .brand-dragonfly {
-    width: clamp(76px, 9vw, 112px);
-    height: clamp(76px, 9vw, 112px);
-
-    margin: 0 auto 5px;
-
+    display: block;
+    width: 125px;
+    height: 125px;
+    margin: 15px auto 20px;
     object-fit: contain;
-
-    filter:
-        sepia(.75)
-        saturate(.72)
-        brightness(1.25);
+    filter: sepia(.75) saturate(.72) brightness(1.25);
 }
 
 .brand-text h1 {
     color: var(--ivory);
-
     font: 400 clamp(2.6rem, 6vw, 5.2rem)/1.08 'Cinzel', serif;
-
     letter-spacing: clamp(1px, .35vw, 4px);
-
     text-shadow: 0 3px 20px rgba(0,0,0,.5);
 }
 
@@ -244,11 +168,8 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 16px;
-
     margin: 13px 0 2px;
-
     color: var(--gold);
     font-size: 1.2rem;
 }
@@ -256,114 +177,77 @@ main {
 .brand-ornament span {
     width: 58px;
     height: 1px;
-
     background: var(--line);
 }
 
 .brand-signature {
     width: clamp(190px, 24vw, 270px);
     height: 76px;
-
     margin: 0 auto;
-
     object-fit: contain;
-
-    filter:
-        brightness(0)
-        invert(.82)
-        sepia(.28)
-        saturate(.65);
+    filter: brightness(0) invert(.82) sepia(.28) saturate(.65);
 }
 
-
-/* =========================================================
-   CONTEÚDO CENTRAL DA HOME
-========================================================= */
-
+/* CONTEÚDO CENTRAL DA HOME */
 .hero {
     display: flex;
     justify-content: center;
     align-items: center;
-
     margin: auto 0;
-
     padding: 25px 10px 18px;
 }
 
 .hero-box {
     position: relative;
-
     width: min(100%, 660px);
-
     padding: clamp(28px, 4vw, 48px);
-
     border: 1px solid var(--line);
-
     outline: 1px solid rgba(184,154,101,.18);
     outline-offset: -8px;
-
     background: rgba(17,10,17,.83);
-
     box-shadow: 0 15px 50px rgba(0,0,0,.32);
-
     text-align: center;
 }
 
 .hero-eyebrow {
     color: var(--gold);
-
     font: 400 .68rem 'Cinzel', serif;
-
     letter-spacing: 3px;
     line-height: 1.8;
 }
 
 .hero-divider {
-    margin: 12px 0;
-
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 12px 0 18px;
     color: var(--gold);
-
     font-size: 1.7rem;
 }
 
 .hero-box h2 {
     margin: 0 0 18px;
-
     color: var(--ivory);
-
-    font:
-        italic 400 clamp(2rem, 4vw, 3.2rem)/1.14
-        'Cormorant Garamond', serif;
+    font: italic 400 clamp(2rem, 4vw, 3.2rem)/1.14 'Cormorant Garamond', serif;
 }
 
 .hero-description {
     max-width: 440px;
-
     margin: 0 auto 25px;
-
     color: var(--muted);
-
     font-size: 1.18rem;
     line-height: 1.65;
 }
 
 .btn-pill {
     display: inline-block;
-
     padding: 13px 26px;
-
     border: 1px solid var(--gold);
-
     border-radius: 0;
-
     background: var(--wine);
-
     color: var(--ivory);
-
     text-decoration: none;
-
     font: 400 .72rem 'Cinzel', serif;
-
     letter-spacing: 1.7px;
     text-transform: uppercase;
 }
@@ -376,70 +260,67 @@ main {
 .btn-pill:hover {
     background: var(--wine-light);
     color: #fff;
-
     transform: translateY(-2px);
 }
 
 .hero-bottom-ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     margin-top: 21px;
-
     color: var(--gold);
-
     font-size: 1.5rem;
+}
+
+.hero-symbol {
+    display: block;
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    overflow: visible;
 }
 
 .home-bottom-note {
     padding-top: 12px;
-
     color: rgba(221,200,155,.7);
-
     text-align: center;
-
     font: .6rem 'Cinzel', serif;
-
     letter-spacing: 3px;
 }
 
-
-/* =========================================================
-   RODAPÉ
-========================================================= */
-
+/* RODAPÉ */
 .site-footer {
     margin-top: 17px;
-
     padding: 38px 20px 27px;
-
     border-top: 1px solid var(--line);
-
     background: rgba(12,8,13,.96);
-
     color: var(--gold);
-
     text-align: center;
 }
 
-.footer-ornament {
-    margin-bottom: 8px;
-
+.site-footer .footer-ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px auto 20px;
     font-size: 1.8rem;
+}
+
+.site-footer .footer-ornament .hero-symbol {
+    width: 65px;
+    height: 65px;
 }
 
 .site-footer h3 {
     margin-bottom: 12px;
-
     color: var(--gold-light);
-
     font: 400 1.1rem 'Cinzel', serif;
-
     letter-spacing: 3px;
 }
 
 .site-footer p {
     margin: 7px 0;
-
     color: var(--muted);
-
     font-size: 1.08rem;
 }
 
@@ -453,13 +334,9 @@ main {
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-
     gap: 14px;
-
     margin: 22px 0;
-
     font: .68rem 'Cinzel', serif;
-
     letter-spacing: 1.5px;
     text-transform: uppercase;
 }
@@ -479,22 +356,15 @@ main {
 
 .footer-copy {
     margin-top: 18px;
-
     color: #9c858f;
-
     font-size: .82rem;
 }
 
-
-/* =========================================================
-   PÁGINAS INTERIORES
-========================================================= */
-
+/* PÁGINAS INTERIORES */
 .books-page,
 .sobre-page,
 .contacto-page {
     min-height: 100vh;
-
     padding: 48px 22px 70px;
 }
 
@@ -503,7 +373,6 @@ main {
 .contacto-content {
     width: 100%;
     max-width: 1180px;
-
     margin: 0 auto;
 }
 
@@ -513,52 +382,39 @@ main {
     margin-bottom: 32px;
 }
 
-
 /* LIVROS */
-
 .books-header,
 .sobre-text,
 .contacto-card {
     border: 1px solid var(--line);
-
     background: var(--panel);
-
     box-shadow: var(--shadow);
 }
 
 .books-header {
     margin-bottom: 38px;
-
     padding: 34px 25px;
-
     text-align: center;
 }
 
 .books-header h1,
 .contacto-card h1 {
     margin-bottom: 12px;
-
     color: var(--gold-light);
-
     font: 400 clamp(2rem,4vw,3rem) 'Cinzel', serif;
-
     letter-spacing: 4px;
 }
 
 .books-header p {
     color: var(--muted);
-
     font-size: 1.25rem;
     line-height: 1.5;
 }
 
 .books-grid-detailed {
     display: grid;
-
     grid-template-columns: repeat(4,minmax(0,1fr));
-
     gap: 22px;
-
     align-items: stretch;
 }
 
@@ -567,19 +423,12 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
-
     min-width: 0;
-
     padding: 18px;
-
     border: 1px solid var(--line);
-
     background: rgba(26,15,25,.92);
-
     color: var(--ivory);
-
     text-align: center;
-
     box-shadow: 0 10px 28px rgba(0,0,0,.24);
 }
 
@@ -587,9 +436,7 @@ main {
 .book-card img {
     width: 100%;
     height: 310px;
-
     margin-bottom: 18px;
-
     object-fit: contain;
 }
 
@@ -598,18 +445,14 @@ main {
 .book-card h2,
 .book-card h3 {
     margin: 0 0 10px;
-
     color: var(--gold-light);
-
     font: 400 1rem/1.45 'Cinzel', serif;
 }
 
 .book-detail-card p,
 .book-card p {
     margin: 0 0 20px;
-
     color: var(--muted);
-
     font-size: 1.12rem;
     line-height: 1.45;
 }
@@ -621,21 +464,13 @@ main {
 
 .btn-buy {
     display: inline-block;
-
     margin-top: auto;
-
     padding: 11px 14px;
-
     border: 1px solid var(--gold);
-
     background: var(--wine);
-
     color: var(--ivory) !important;
-
     text-decoration: none;
-
     font: .63rem 'Cinzel', serif;
-
     letter-spacing: 1px;
 }
 
@@ -645,52 +480,36 @@ main {
 
 .goodreads-box {
     margin-top: 38px;
-
     padding: 20px;
-
     border: 1px solid var(--line);
-
     text-align: center;
 }
 
 .goodreads-box a {
     color: var(--gold-light);
-
     font: .7rem 'Cinzel', serif;
-
     letter-spacing: 1.4px;
-
     text-decoration: none;
 }
 
-
 /* SOBRE */
-
 .sobre-text {
     max-width: 850px;
-
     margin: 0 auto;
-
     padding: clamp(28px,5vw,58px);
-
     text-align: center;
 }
 
 .sobre-text h1 {
     margin-bottom: 28px;
-
     color: var(--gold-light);
-
     font: 400 clamp(1.5rem,3vw,2.2rem)/1.3 'Cinzel', serif;
-
     letter-spacing: 2px;
 }
 
 .sobre-text p {
     margin-bottom: 21px;
-
     color: var(--ivory);
-
     font-size: 1.24rem;
     line-height: 1.72;
 }
@@ -705,16 +524,11 @@ main {
     color: var(--gold-light);
 }
 
-
 /* CONTACTO */
-
 .contacto-card {
     max-width: 760px;
-
     margin: 0 auto;
-
     padding: clamp(35px,6vw,65px) 25px;
-
     text-align: center;
 }
 
@@ -733,13 +547,9 @@ main {
 
 .contacto-email a {
     color: var(--gold-light);
-
     font-size: 1.3rem;
-
     text-decoration: none;
-
     overflow-wrap: anywhere;
-
     border-bottom: 1px solid var(--line);
 }
 
@@ -747,7 +557,6 @@ main {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-
     gap: 13px;
 }
 
@@ -755,19 +564,12 @@ main {
 .btn-social,
 .social-links a {
     display: inline-block;
-
     padding: 11px 17px;
-
     border: 1px solid var(--line);
-
     color: var(--ivory);
-
     background: var(--wine);
-
     text-decoration: none;
-
     font: .65rem 'Cinzel', serif;
-
     letter-spacing: 1px;
 }
 
@@ -777,11 +579,7 @@ main {
     background: var(--wine-light);
 }
 
-
-/* =========================================================
-   ATELIER E CONCURSOS
-========================================================= */
-
+/* ATELIER E CONCURSOS */
 .atelier-page {
     min-height: 100vh;
     color: var(--ivory);
@@ -792,21 +590,15 @@ main {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-
     gap: 18px;
-
     padding: 20px clamp(18px,5vw,70px);
-
     border-bottom: 1px solid var(--line);
-
     background: rgba(13,8,14,.82);
 }
 
 .atelier-brand {
     color: var(--gold-light);
-
     font: 400 1.55rem 'Cinzel', serif;
-
     text-decoration: none;
 }
 
@@ -814,19 +606,14 @@ main {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-
     gap: 8px 14px;
 }
 
 .atelier-nav a {
     padding: 7px 5px;
-
     color: var(--ivory);
-
     font: .65rem 'Cinzel', serif;
-
     letter-spacing: 1.2px;
-
     text-decoration: none;
 }
 
@@ -836,157 +623,112 @@ main {
 
 .atelier-intro {
     max-width: 850px;
-
     margin: 0 auto;
-
     padding: 75px 22px 48px;
-
     text-align: center;
 }
 
 .atelier-small-title {
     margin-bottom: 15px;
-
     color: var(--gold);
-
     font: .68rem 'Cinzel', serif;
-
     letter-spacing: 3px;
 }
 
 .atelier-intro h1 {
     color: var(--ivory);
-
     font: 400 clamp(2.8rem,6vw,4.7rem) 'Cinzel', serif;
 }
 
 .atelier-decoration,
 .atelier-end > div {
     margin: 17px 0;
-
     color: var(--gold);
-
     font-size: 1.7rem;
 }
 
 .atelier-description {
     max-width: 650px;
-
     margin: 0 auto;
-
     color: var(--muted);
-
     font-size: 1.3rem;
     line-height: 1.65;
 }
 
 .atelier-signature {
     margin-top: 25px;
-
     color: var(--gold-light);
-
     font-size: 1.35rem;
     font-style: italic;
 }
 
 .atelier-gallery {
     display: grid;
-
     grid-template-columns: repeat(3,minmax(0,1fr));
-
     gap: 28px;
-
     width: 100%;
     max-width: 1300px;
-
     margin: 0 auto;
-
     padding: 20px 28px 80px;
 }
 
 .artwork {
     min-width: 0;
-
     padding: 14px;
-
     border: 1px solid var(--line);
-
     background: rgba(25,15,24,.92);
-
     box-shadow: var(--shadow);
-
     text-align: center;
 }
 
 .artwork img {
     width: 100%;
     height: 330px;
-
     margin-bottom: 12px;
-
     background: #211722;
-
     object-fit: contain;
 }
 
 .artwork h2 {
     margin: 15px 5px 7px;
-
     color: var(--gold-light);
-
     font: 400 1.35rem 'Cinzel', serif;
 }
 
 .artwork p {
     margin: 0 5px 12px;
-
     color: var(--muted);
-
     font-size: 1.1rem;
     line-height: 1.5;
 }
 
 .atelier-end {
     padding: 55px 20px 70px;
-
     border-top: 1px solid var(--line);
-
     background: rgba(13,8,14,.75);
-
     text-align: center;
 }
 
 .atelier-end h2 {
     margin-bottom: 12px;
-
     color: var(--ivory);
-
     font: italic 400 2.2rem 'Cormorant Garamond', serif;
 }
 
 .atelier-end p {
     margin-bottom: 25px;
-
     color: var(--muted);
-
     font-size: 1.2rem;
 }
 
 .atelier-back {
     display: inline-block;
-
     padding: 11px 22px;
-
     border: 1px solid var(--gold);
-
     background: var(--wine);
-
     color: var(--ivory);
-
     font: .65rem 'Cinzel', serif;
-
     letter-spacing: 1px;
-
     text-decoration: none;
 }
 
@@ -996,15 +738,10 @@ main {
 
 .atelier-footer {
     padding: 22px 15px;
-
     background: #0c080d;
-
     color: var(--muted);
-
     font: .65rem 'Cinzel', serif;
-
     letter-spacing: 1px;
-
     text-align: center;
 }
 
@@ -1013,37 +750,44 @@ main {
     color: var(--ivory);
 }
 
+/* FUNDO DAS PÁGINAS INTERIORES */
+body.pagina-interior {
+    background:
+        linear-gradient(180deg, rgba(22,10,19,.78), rgba(16,10,16,.86)),
+        url("images/fundo-libelula.png") center top / 520px auto repeat,
+        var(--ink);
+    background-attachment: scroll, fixed, scroll;
+}
 
-/* =========================================================
-   ADAPTAÇÃO A TABLETS
-========================================================= */
+body.pagina-interior .books-page,
+body.pagina-interior .sobre-page,
+body.pagina-interior .contacto-page,
+body.pagina-interior .atelier-page,
+body.pagina-interior .concursos-page {
+    background: transparent;
+}
 
+/* ADAPTAÇÃO A TABLETS */
 @media (max-width: 1000px) {
-
-    .books-grid-detailed {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-
+    .books-grid-detailed,
     .atelier-gallery {
         grid-template-columns: repeat(2,minmax(0,1fr));
     }
-
 }
 
-
-/* =========================================================
-   ADAPTAÇÃO A TELEMÓVEIS
-========================================================= */
+/* ADAPTAÇÃO A TELEMÓVEIS */
+@media (max-width: 768px) {
+    body.pagina-interior {
+        background-attachment: scroll;
+        background-size: 380px auto;
+    }
+}
 
 @media (max-width: 650px) {
-
     .canvas-site {
         width: calc(100% - 16px);
-
         min-height: 100svh;
-
         margin: 8px auto;
-
         padding: 17px 13px 20px;
     }
 
@@ -1053,13 +797,11 @@ main {
 
     .nav-menu {
         gap: 4px 7px;
-
         padding: 10px 0 13px;
     }
 
     .nav-menu a {
         padding: 6px 3px;
-
         font-size: .57rem;
         letter-spacing: 1px;
     }
@@ -1111,7 +853,6 @@ main {
 
     .btn-pill {
         padding: 12px 18px;
-
         font-size: .62rem;
         letter-spacing: 1px;
     }
@@ -1119,6 +860,11 @@ main {
     .home-bottom-note {
         font-size: .52rem;
         letter-spacing: 1.8px;
+    }
+
+    .hero-symbol {
+        width: 39px;
+        height: 39px;
     }
 
     .books-page,
@@ -1191,16 +937,10 @@ main {
     .site-footer {
         padding: 30px 14px 22px;
     }
-
 }
 
-
-/* =========================================================
-   ECRÃS MUITO PEQUENOS
-========================================================= */
-
+/* ECRÃS MUITO PEQUENOS */
 @media (max-width: 360px) {
-
     .nav-menu a {
         font-size: .52rem;
     }
@@ -1212,137 +952,9 @@ main {
     .hero-box h2 {
         font-size: 1.85rem;
     }
-
 }
 
-/* =========================================================
-   SÍMBOLO FLORAL NA CAIXA CENTRAL DA PÁGINA INICIAL
-========================================================= */
-
-.hero-divider {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    margin: 12px 0 18px;
-
-    color: var(--gold);
-}
-
-.hero-bottom-ornament {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    margin-top: 21px;
-
-    color: var(--gold);
-}
-
-.hero-symbol {
-    display: block;
-
-    width: 43px;
-    height: 43px;
-
-    object-fit: contain;
-
-    overflow: visible;
-}
-
-/* Adaptação para telemóveis */
-
-@media (max-width: 650px) {
-
-    .hero-symbol {
-        width: 39px;
-        height: 39px;
-    }
-
-}
-/* SELO ORIGINAL: MAIS VISÍVEL E MAIOR */
-
-.brand-dragonfly {
-    display: block;
-    width: 125px;
-    height: 125px;
-    object-fit: contain;
-    margin: 15px auto 20px;
-}
-
-/* ÍCONE FLORAL NO RODAPÉ */
-
-.site-footer .footer-ornament {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 15px auto 20px;
-}
-
-.site-footer .footer-ornament .hero-symbol {
-    width: 65px;
-    height: 65px;
-}
-
-/* =========================================
-   FUNDO DE LIBÉLULAS
-   Todas as páginas, excepto a página inicial
-========================================= */
-
-body.pagina-interior {
-    background-color: #fff;
-    background-image: url("images/fundo-libelula.png");
-    background-repeat: repeat;
-    background-position: center top;
-    background-size: 620px auto;
-    background-attachment: fixed;
-}
-
-/* Fundos transparentes para mostrar o padrão */
-
-body.pagina-interior .books-page,
-body.pagina-interior .sobre-page,
-body.pagina-interior .contacto-page,
-body.pagina-interior .atelier-page,
-body.pagina-interior .concursos-page {
-    background: transparent;
-}
-/* =========================================
-   FUNDO DE LIBÉLULAS
-   Páginas interiores com leitura confortável
-========================================= */
-
-body.pagina-interior {
-    /* Camada escura por cima do padrão para manter o contraste do texto */
-    background:
-        linear-gradient(
-            180deg,
-            rgba(22, 10, 19, 0.78),
-            rgba(16, 10, 16, 0.86)
-        ),
-        url("images/fundo-libelula.png") center top / 520px auto repeat,
-        var(--ink);
-    background-attachment: scroll, fixed, scroll;
-}
-
-/* Em telemóveis, background-attachment: fixed pode causar bugs de scroll/largura */
-@media (max-width: 768px) {
-    body.pagina-interior {
-        background-attachment: scroll;
-        background-size: 380px auto;
-    }
-}
-
-/* Fundos transparentes para mostrar o padrão */
-body.pagina-interior .books-page,
-body.pagina-interior .sobre-page,
-body.pagina-interior .contacto-page,
-body.pagina-interior .atelier-page,
-body.pagina-interior .concursos-page {
-    background: transparent;
-}
-
-/* Prevenção extra de transbordo horizontal em grelhas e cartões */
+/* PREVENÇÃO DE TRANSBORDO HORIZONTAL */
 .books-page,
 .sobre-page,
 .contacto-page,
