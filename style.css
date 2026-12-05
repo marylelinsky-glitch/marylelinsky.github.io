@@ -1769,3 +1769,75 @@ body {
         background-size: 300px auto;
     }
 }
+
+/* =========================================
+   PAPEL DE PAREDE GLOBAL
+========================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background-color: #551029;
+    background-image: url("images/Fundo.png");
+    background-repeat: repeat;
+    background-position: center top;
+    background-size: 420px auto;
+    background-attachment: fixed;
+}
+
+/* TODAS AS PÁGINAS */
+
+.books-page,
+.sobre-page,
+.contacto-page,
+.atelier-page {
+    background: transparent !important;
+}
+
+/* PÁGINA PRINCIPAL
+   IMAGEM HERO SOBRE O PAPEL DE PAREDE */
+
+.canvas-site {
+    background-color: transparent;
+    background-image: url("images/hero.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* FUNDOS DOS CARTÕES */
+
+.books-page .book-detail-card,
+.sobre-page .sobre-text,
+.contacto-page .contacto-card {
+    background: rgba(255,255,255,0.78);
+}
+
+/* ATELIER */
+
+.atelier-page .atelier-header {
+    background: rgba(241,229,229,0.88);
+}
+
+.atelier-page .atelier-end {
+    background: rgba(237,224,226,0.88);
+}
+
+/* RODAPÉS */
+
+.site-footer,
+.atelier-page .atelier-footer {
+    background: rgba(53,16,31,0.92);
+}
+
+/* TELEMÓVEIS */
+
+@media screen and (max-width: 600px) {
+    body {
+        background-attachment: scroll;
+        background-size: 300px auto;
+    }
+}
