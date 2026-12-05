@@ -1240,3 +1240,28 @@ section,
         background-image: none !important;
     }
 }
+
+/* =========================================
+   PÁGINA SOBRE: LETRAS EM TOM CREME
+   ========================================= */
+
+.sobre-page h1,
+.sobre-page h2,
+.sobre-page h3,
+.sobre-page p,
+.sobre-page li,
+.sobre-page blockquote,
+.sobre-page strong,
+.sobre-page em {
+    color: #F7EBDD !important;
+}
+
+/* Texto ligeiramente mais suave */
+.sobre-page p {
+    text-shadow: 0 1px 2px rgba(50, 10, 25, 0.25);
+}
+
+/* Mantém o botão de voltar com o estilo original */
+.sobre-page .btn-voltar {
+    color: #551029 !important;
+}
