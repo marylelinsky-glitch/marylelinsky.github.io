@@ -1663,3 +1663,102 @@ section,
 .concursos-page span {
     color: #F7EBDD !important;
 }
+
+/* =========================================
+   CORREÇÃO FINAL: TEXTO E BOTÕES
+   ========================================= */
+
+:root {
+    --texto-creme: #F7EBDD;
+    --vinho: #551029;
+}
+
+/* BOTÕES DE NAVEGAÇÃO E VOLTAR */
+.nav-menu a,
+.atelier-page .atelier-nav a,
+.books-page .btn-pill,
+.sobre-page .btn-pill,
+.contacto-page .btn-pill,
+.atelier-page .atelier-back {
+    color: var(--vinho) !important;
+    background: rgba(255, 245, 228, 0.95) !important;
+    border: 1px solid var(--vinho) !important;
+}
+
+/* EFEITO AO PASSAR O RATO */
+.nav-menu a:hover,
+.atelier-page .atelier-nav a:hover,
+.books-page .btn-pill:hover,
+.sobre-page .btn-pill:hover,
+.contacto-page .btn-pill:hover,
+.atelier-page .atelier-back:hover {
+    color: #FFFFFF !important;
+    background: var(--vinho) !important;
+}
+
+/* BOTÕES DE COMPRA DOS LIVROS */
+.books-page .btn-buy {
+    color: #FFFFFF !important;
+    background: var(--vinho) !important;
+}
+
+.books-page .btn-buy:hover {
+    color: #FFFFFF !important;
+    background: var(--vinho-claro) !important;
+}
+
+/* BOTÕES DAS REDES SOCIAIS */
+.contacto-page .contacto-socials a {
+    color: var(--vinho) !important;
+    background: rgba(255, 245, 228, 0.95) !important;
+    border: 1px solid var(--vinho) !important;
+}
+
+.contacto-page .contacto-socials a:hover {
+    color: #FFFFFF !important;
+    background: var(--vinho) !important;
+}
+
+/* TEXTO NAS ZONAS SEM CARTÕES */
+.sobre-page {
+    color: var(--texto-creme);
+}
+
+.contacto-page {
+    color: var(--texto-creme);
+}
+
+.books-page .books-header {
+    color: var(--texto-creme);
+}
+
+.atelier-page .atelier-intro,
+.atelier-page .atelier-end {
+    color: var(--texto-creme);
+}
+
+/* CARTÕES: TEXTO ESCURO SOBRE FUNDO CLARO */
+.books-page .book-detail-card,
+.books-page .book-detail-card h2,
+.books-page .book-detail-card p {
+    color: var(--vinho) !important;
+}
+
+.sobre-page .sobre-text,
+.sobre-page .sobre-text h1,
+.sobre-page .sobre-text p {
+    color: var(--vinho) !important;
+}
+
+.contacto-page .contacto-card,
+.contacto-page .contacto-card h1,
+.contacto-page .contacto-card p,
+.contacto-page .contacto-email a {
+    color: var(--vinho) !important;
+}
+
+.atelier-page .artwork,
+.atelier-page .artwork h2,
+.atelier-page .artwork p {
+    color: var(--vinho) !important;
+}
