@@ -1301,3 +1301,71 @@ section,
     color: #551029 !important;
     background: #F7EBDD !important;
 }
+
+/* =========================================
+   IDENTIDADE VISUAL GLOBAL
+   TEXTO CREME EM TODAS AS PÁGINAS
+   ========================================= */
+
+:root {
+    --texto-creme: #F7EBDD;
+    --vinho: #551029;
+}
+
+/* Títulos e textos das páginas */
+.sobre-page h1,
+.sobre-page h2,
+.sobre-page h3,
+.sobre-page p,
+.contacto-page h1,
+.contacto-page h2,
+.contacto-page h3,
+.contacto-page p,
+.books-page > h1,
+.books-page > h2,
+.books-page > p,
+.atelier-page h1,
+.atelier-page h2,
+.atelier-page h3,
+.atelier-page p,
+.concursos-page h1,
+.concursos-page h2,
+.concursos-page h3,
+.concursos-page p {
+    color: var(--texto-creme) !important;
+}
+
+/* Links de conteúdo */
+.sobre-page a:not(.btn-voltar),
+.contacto-page a:not(.btn-voltar),
+.atelier-page a:not(.btn-voltar),
+.concursos-page a:not(.btn-voltar) {
+    color: var(--texto-creme) !important;
+}
+
+/* Página Livros: títulos e descrição */
+.books-page .page-title,
+.books-page .page-subtitle {
+    color: var(--texto-creme) !important;
+}
+
+/* Cartões dos livros mantêm letras escuras */
+.book-card h2,
+.book-card h3,
+.book-card p,
+.book-card a {
+    color: var(--vinho) !important;
+}
+
+/* Botões de voltar mantêm fundo creme e letras bordô */
+.btn-voltar {
+    color: var(--vinho) !important;
+    background-color: #F7EBDD !important;
+}
+
+/* Contacto: botões das redes sociais */
+.contacto-page .btn-social,
+.contacto-page .social-links a {
+    color: var(--texto-creme) !important;
+    border-color: var(--texto-creme) !important;
+}
