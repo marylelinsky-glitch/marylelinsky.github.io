@@ -965,3 +965,45 @@ body.pagina-interior .concursos-page {
     max-width: 100%;
     overflow-x: clip;
 }
+<meta name="mobile-web-app-capable" content="content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+/* Layout horizontal em dispositivos e ecrãs largos */
+body {
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+main,
+header,
+footer,
+.sobre-content {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+@media (orientation: landscape) {
+    body {
+        min-width: 100%;
+    }
+
+    main,
+    header,
+    footer,
+    .sobre-content {
+        width: 92%;
+        max-width: 1400px;
+    }
+}
+
+@media (orientation: portrait) {
+    main,
+    header,
+    footer,
+    .sobre-content {
+        width: 92%;
+        max-width: 100%;
+    }
+}
