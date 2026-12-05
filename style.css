@@ -1160,3 +1160,83 @@ img {
         font-size: 1.55rem;
     }
 }
+
+/* =========================================
+   FUNDO GLOBAL: TODAS AS PÁGINAS E ECRÃS
+   ========================================= */
+
+html {
+    min-height: 100%;
+    background-color: #F7F2EB !important;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+/* Padrão sempre visível atrás de todo o conteúdo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-color: #F7F2EB;
+    background-image: url("images/Fundo.png");
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: 420px auto;
+}
+
+/* Todas as páginas devem deixar o padrão visível */
+.canvas-site,
+.books-page,
+.sobre-page,
+.contacto-page,
+.atelier-page,
+main,
+section,
+.page-content {
+    background-color: transparent !important;
+    background-image: none;
+}
+
+/* Os cartões dos livros mantêm o fundo próprio */
+.book-card {
+    background-color: #FFFFFF;
+}
+
+/* Evita que o fundo desapareça em ecrãs pequenos */
+@media screen and (max-width: 768px) {
+    html,
+    body {
+        min-height: 100%;
+        background: transparent !important;
+    }
+
+    body::before {
+        position: fixed;
+        inset: 0;
+        background-image: url("images/Fundo.png");
+        background-repeat: repeat;
+        background-position: top left;
+        background-size: 300px auto;
+    }
+
+    .canvas-site,
+    .books-page,
+    .sobre-page,
+    .contacto-page,
+    .atelier-page,
+    main,
+    section,
+    .page-content {
+        background-color: transparent !important;
+        background-image: none !important;
+    }
+}
