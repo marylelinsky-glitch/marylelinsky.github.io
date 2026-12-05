@@ -1260,3 +1260,26 @@ main {
     }
 
 }
+/* SELO ORIGINAL: MAIS VISÍVEL E MAIOR */
+
+.brand-dragonfly {
+    display: block;
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    margin: 15px auto 20px;
+}
+
+/* ÍCONE FLORAL NO RODAPÉ */
+
+.site-footer .footer-ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px auto 20px;
+}
+
+.site-footer .footer-ornament .hero-symbol {
+    width: 65px;
+    height: 65px;
+}
