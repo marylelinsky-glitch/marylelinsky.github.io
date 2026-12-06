@@ -167,3 +167,172 @@ button:hover,
 #footer a:hover {
 	color: var(--ivory);
 }
+/* =========================================================
+   DARK ROYALCORE OVERRIDE PARA ASTRAL (REFORÇADO)
+========================================================= */
+
+:root {
+	--ink: #100a10;
+	--plum: #321323;
+	--wine: #591d37;
+	--wine-light: #7d3b55;
+	--gold: #b89a65;
+	--gold-light: #ddc89b;
+	--ivory: #eee5d9;
+	--muted: #c3b4b1;
+	--line: rgba(184, 154, 101, 0.48);
+	--panel-bg: rgba(25, 15, 24, 0.94);
+	--shadow: 0 18px 55px rgba(0, 0, 0, 0.45);
+}
+
+html {
+	scroll-behavior: smooth;
+	background: var(--ink) !important;
+}
+
+body {
+	background:
+		radial-gradient(ellipse at 50% 0%, rgba(89, 29, 55, 0.32), transparent 55%),
+		linear-gradient(145deg, #100a10, #1d101b 55%, #100a10) !important;
+	background-attachment: fixed !important;
+	color: var(--ivory) !important;
+}
+
+body, input, textarea, select {
+	font-family: 'Cormorant Garamond', Georgia, serif !important;
+	color: var(--ivory) !important;
+}
+
+strong, b, h1, h2, h3, h4, h5, h6,
+form label {
+	font-family: 'Cinzel', Georgia, serif !important;
+	color: var(--gold-light) !important;
+}
+
+header > p {
+	color: var(--muted) !important;
+}
+
+.hero-quote {
+	font-style: italic;
+	color: var(--gold-light) !important;
+}
+
+#nav a {
+	color: var(--ivory) !important;
+	opacity: 0.65;
+}
+
+#nav a:hover,
+#nav a.active {
+	color: var(--gold-light) !important;
+	opacity: 1 !important;
+}
+
+#nav a span {
+	background: var(--plum) !important;
+	color: var(--gold-light) !important;
+	border: 1px solid var(--line);
+	font-family: 'Cinzel', serif !important;
+}
+
+#nav a span:after {
+	border-top-color: var(--plum) !important;
+}
+
+#main {
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+#main > .panel {
+	background: var(--panel-bg) !important;
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+	color: var(--ivory) !important;
+}
+
+#main > .panel.intro .pic:before {
+	background: linear-gradient(180deg, rgba(16, 10, 16, 0.15), rgba(16, 10, 16, 0.45)) !important;
+}
+
+#main > .panel.intro .pic .arrow {
+	background: rgba(89, 29, 55, 0.92) !important;
+	color: var(--gold-light) !important;
+	border: 1px solid var(--line);
+}
+
+.image.fit img {
+	border: 1px solid var(--line);
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form select,
+form textarea {
+	background: rgba(16, 10, 16, 0.72) !important;
+	border: 1px solid var(--line);
+	color: var(--ivory) !important;
+	font-family: 'Cormorant Garamond', Georgia, serif !important;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus,
+form select:focus,
+form textarea:focus {
+	background: rgba(29, 16, 27, 0.95) !important;
+	border-color: var(--gold-light);
+	outline: none;
+}
+
+form ::-webkit-input-placeholder {
+	color: var(--muted) !important;
+}
+
+form :-moz-placeholder {
+	color: var(--muted) !important;
+}
+
+form ::-moz-placeholder {
+	color: var(--muted) !important;
+}
+
+form :-ms-input-placeholder {
+	color: var(--muted) !important;
+}
+
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+button,
+.button {
+	background-color: var(--wine) !important;
+	color: var(--ivory) !important;
+	border: 1px solid var(--gold);
+	font-family: 'Cinzel', serif !important;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+}
+
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+button:hover,
+.button:hover {
+	background-color: var(--wine-light) !important;
+	color: #fff !important;
+}
+
+#footer {
+	color: var(--muted) !important;
+}
+
+#footer a {
+	color: var(--gold-light) !important;
+}
+
+#footer a:hover {
+	color: var(--ivory) !important;
+}
