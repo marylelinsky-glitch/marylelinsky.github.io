@@ -1,217 +1,410 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marylelin Lelinsky — Autora e Ilustradora</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b0a0f;
+      --bg-radial: #191624;
+      --card-bg: #14121b;
+      --card-border: rgba(212, 175, 122, 0.22);
+      --gold: #d4af7a;
+      --gold-soft: rgba(212, 175, 122, 0.14);
+      --text-main: #efeae1;
+      --text-muted: #a69f95;
+    }
 
-    <title>Marylelin Lelinsky — Autora e Ilustradora</title>
-    <meta name="description" content="Marylelin Lelinsky, autora e ilustradora. Um universo de palavras, imagens e mundos possíveis.">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <meta property="og:title" content="Marylelin Lelinsky — Autora e Ilustradora">
-    <meta property="og:description" content="Um universo de palavras, imagens e mundos possíveis.">
-    <meta property="og:image" content="https://marylelinsky.com/images/hero.png">
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg-radial) 0%, var(--bg-deep) 75%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      line-height: 1.7;
+    }
 
-    <link rel="icon" type="image/png" href="images/Selo.png">
+    /* Navegação estilo Astral */
+    #nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 1.1rem;
+      margin-bottom: 1.4rem;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    #nav button, #nav a {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.55rem 0.4rem;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.3s ease;
+    }
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    #nav button:hover, #nav a:hover, #nav button.active {
+      color: var(--gold);
+    }
 
-    <link rel="stylesheet" href="style.css?v=18">
+    /* Triângulo indicador típico do Astral */
+    #nav button.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 10px solid var(--card-bg);
+      z-index: 2;
+    }
+
+    /* Cartão Principal Astral */
+    #main {
+      width: 100%;
+      max-width: 920px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .panel {
+      display: none;
+      animation: fadePanel 0.45s ease forwards;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero de 2 colunas estilo Astral */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      min-height: 440px;
+    }
+
+    .hero-text {
+      padding: 3rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .signature {
+      max-width: 175px;
+      height: auto;
+      margin: 0.25rem 0 1.25rem;
+      opacity: 0.92;
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-universe {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.7rem 1.4rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-universe:hover {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    /* Coluna direita visual com o Selo e seta Astral */
+    .hero-visual {
+      background: linear-gradient(145deg, #1d192b 0%, #0e0c14 100%);
+      border-left: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .seal-img {
+      width: 165px;
+      max-width: 70%;
+      height: auto;
+      filter: drop-shadow(0 0 22px rgba(212, 175, 122, 0.22));
+      margin-bottom: 1.25rem;
+    }
+
+    .visual-tagline {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+    }
+
+    .astral-arrow {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56px;
+      height: 56px;
+      background: var(--gold-soft);
+      border: none;
+      border-top: 1px solid var(--card-border);
+      border-left: 1px solid var(--card-border);
+      color: var(--gold);
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .astral-arrow:hover {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    /* Secções internas */
+    .inner-panel {
+      padding: 3rem 2.75rem;
+    }
+
+    .inner-panel h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .inner-panel p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+      max-width: 65ch;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .item-box {
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.015);
+      padding: 1.4rem;
+    }
+
+    .item-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-links a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 122, 0.4);
+      padding-bottom: 2px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { border-left: none; border-top: 1px solid var(--card-border); padding: 2.2rem 1.5rem 3.5rem; }
+      .hero-text, .inner-panel { padding: 2rem 1.5rem; }
+      #nav button.active::after { display: none; }
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="canvas-site">
+  <nav id="nav" aria-label="Navegação principal">
+    <button class="tab-btn active" data-target="inicio">Início</button>
+    <button class="tab-btn" data-target="livros">Livros</button>
+    <button class="tab-btn" data-target="atelier">Atelier</button>
+    <button class="tab-btn" data-target="concursos">Concursos</button>
+    <button class="tab-btn" data-target="sobre">Sobre</button>
+    <a href="blog.html">Blog</a>
+    <button class="tab-btn" data-target="contacto">Contacto</button>
+  </nav>
 
-    <header class="header">
-
-        <nav class="nav-menu" aria-label="Navegação principal">
-            <a href="livros.html">Livros</a>
-            <span>✦</span>
-            <a href="atelier.html">Atelier</a>
-            <span>✦</span>
-            <a href="concursos.html">Concursos</a>
-            <span>✦</span>
-            <a href="sobre.html">Sobre</a>
-            <span>✦</span>
-            <a href="https://atira1aperede.blogspot.com/" target="_blank" rel="noopener noreferrer">Blog</a>
-            <span>✦</span>
-            <a href="contacto.html">Contacto</a>
-        </nav>
-
-        <div class="brand-text">
-
-            <p class="brand-overline">Autora &amp; Ilustradora</p>
-
-            <img
-                src="images/Selo.png"
-                alt="Símbolo da libelinha de Marylelin Lelinsky"
-                class="brand-dragonfly"
-            >
-
-            <h1>Marylelin Lelinsky</h1>
-
-            <div class="brand-ornament" aria-hidden="true">
-                <span></span>
-                ✦
-                <span></span>
-            </div>
-
-            <img
-                src="images/Assinatura.png"
-                alt="Assinatura de Marylelin Lelinsky"
-                class="brand-signature"
-            >
-
+  <main id="main">
+    <!-- INÍCIO (Layout 2 colunas Astral) -->
+    <section id="inicio" class="panel active">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="kicker">Autora &amp; Ilustradora</span>
+          <h1>Marylelin Lelinsky</h1>
+          <img src="images/Assinatura.png" alt="Assinatura de Marylelin Lelinsky" class="signature" />
+          <p class="hero-quote">Há mundos que só existem quando ousamos imaginá-los.</p>
+          <p class="hero-desc">Histórias, ilustrações e pensamentos nascidos entre a luz e a sombra. Entra e descobre o meu universo.</p>
+          <button class="btn-universe" onclick="openTab('livros')">Entrar no universo ✦</button>
         </div>
-
-    </header>
-
-    <main class="hero">
-
-        <div class="hero-box">
-
-            <p class="hero-eyebrow">
-                UM UNIVERSO DE PALAVRAS E IMAGENS
-            </p>
-
-            <!-- NOVO SÍMBOLO FLORAL -->
-            <div class="hero-divider" aria-hidden="true">
-                <svg class="hero-symbol" viewBox="0 0 1650 1800"
-                     xmlns="http://www.w3.org/2000/svg">
-                    <path d="M339 43 C310 65 348 185 416 332 C480 460 600 625 692 657 C725 660 746 576 753 527 C770 300 560 35 373 35 Z
-                    M75 676 C110 620 280 573 380 585 C510 590 640 630 684 702 C530 790 160 800 75 676 Z
-                    M1560 607 C1400 490 1120 510 900 640 C790 710 650 830 550 930 C410 1080 330 1290 370 1480 C410 1680 590 1800 740 1715 C800 1670 820 1580 820 1530 C820 1420 740 1360 660 1420 C600 1470 640 1540 700 1540 C760 1540 770 1480 720 1450
-                    M900 720 C1100 550 1400 520 1550 650 C1660 760 1450 840 1250 840 C1050 840 900 780 820 750
-                    M880 780 C1000 850 1200 930 1270 1090 C1330 1220 1250 1280 1170 1200 C1050 1100 950 930 880 780
-                    M836 408 C780 420 770 510 810 620 C790 540 800 480 840 490 C900 500 880 570 830 620 C920 610 1000 550 1000 500 C1000 440 930 440 900 450 C880 420 860 400 836 408 Z"
-                    fill="none"
-                    stroke="#e6cf88"
-                    stroke-width="24"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"/>
-                    <path d="M600 1650 C480 1600 480 1450 550 1380 C580 1280 720 1260 780 1350 C900 1340 970 1450 940 1530 C920 1580 880 1600 850 1600 M620 1580 C650 1650 740 1650 760 1580 C780 1510 740 1430 690 1440 C640 1450 650 1510 690 1520 C730 1530 740 1480 710 1470"
-                    fill="none"
-                    stroke="#e6cf88"
-                    stroke-width="24"
-                    stroke-linecap="round"/>
-                </svg>
-            </div>
-
-            <h2>
-                Há mundos que só existem<br>
-                quando ousamos imaginá-los.
-            </h2>
-
-            <p class="hero-description">
-                Histórias, ilustrações e pensamentos nascidos
-                entre a luz e a sombra. Entra e descobre o meu universo.
-            </p>
-
-            <a href="livros.html" class="btn-pill">
-                Entrar no universo
-                <span>✦</span>
-            </a>
-
-            <!-- O MESMO SÍMBOLO NA PARTE INFERIOR -->
-            <div class="hero-bottom-ornament" aria-hidden="true">
-                <svg class="hero-symbol" viewBox="0 0 1650 1800"
-                     xmlns="http://www.w3.org/2000/svg">
-                    <path d="M339 43 C310 65 348 185 416 332 C480 460 600 625 692 657 C725 660 746 576 753 527 C770 300 560 35 373 35 Z
-                    M75 676 C110 620 280 573 380 585 C510 590 640 630 684 702 C530 790 160 800 75 676 Z
-                    M1560 607 C1400 490 1120 510 900 640 C790 710 650 830 550 930 C410 1080 330 1290 370 1480 C410 1680 590 1800 740 1715 C800 1670 820 1580 820 1530 C820 1420 740 1360 660 1420 C600 1470 640 1540 700 1540
-                    M900 720 C1100 550 1400 520 1550 650 C1660 760 1450 840 1250 840 C1050 840 900 780 820 750
-                    M880 780 C1000 850 1200 930 1270 1090 C1330 1220 1250 1280 1170 1200 C1050 1100 950 930 880 780
-                    M836 408 C780 420 770 510 810 620 C790 540 800 480 840 490 C900 500 880 570 830 620 C920 610 1000 550 1000 500 C1000 440 930 440 900 450 C880 420 860 400 836 408 Z"
-                    fill="none"
-                    stroke="#e6cf88"
-                    stroke-width="24"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"/>
-                    <path d="M600 1650 C480 1600 480 1450 550 1380 C580 1280 720 1260 780 1350 C900 1340 970 1450 940 1530 C920 1580 880 1600 850 1600 M620 1580 C650 1650 740 1650 760 1580 C780 1510 740 1430 690 1440 C640 1450 650 1510 690 1520 C730 1530 740 1480 710 1470"
-                    fill="none"
-                    stroke="#e6cf88"
-                    stroke-width="24"
-                    stroke-linecap="round"/>
-                </svg>
-            </div>
-
+        <div class="hero-visual">
+          <img src="images/Selo.png" alt="Símbolo da libelinha de Marylelin Lelinsky" class="seal-img" />
+          <span class="visual-tagline">PALAVRAS · IMAGENS · OUTROS MUNDOS</span>
+          <button class="astral-arrow" onclick="openTab('livros')" aria-label="Avançar para Livros">→</button>
         </div>
+      </div>
+    </section>
 
-    </main>
+    <!-- LIVROS -->
+    <section id="livros" class="panel inner-panel">
+      <span class="kicker">Obras &amp; Histórias</span>
+      <h2>Livros</h2>
+      <p>Explora os universos literários, sinopses e edições publicadas.</p>
+      <div class="grid-cards">
+        <div class="item-box">
+          <h3>Obra em Destaque</h3>
+          <p>Adiciona aqui o título, a capa e a sinopse do teu livro.</p>
+        </div>
+        <div class="item-box">
+          <h3>Próximos Lançamentos</h3>
+          <p>Espaço reservado para novidades e projetos em escrita.</p>
+        </div>
+      </div>
+    </section>
 
-    <div class="home-bottom-note">
-        PALAVRAS · IMAGENS · OUTROS MUNDOS
-    </div>
+    <!-- ATELIER -->
+    <section id="atelier" class="panel inner-panel">
+      <span class="kicker">Arte &amp; Ilustração</span>
+      <h2>Atelier</h2>
+      <p>Ilustrações, estudos de luz e sombra e peças visuais criadas no atelier.</p>
+      <div class="grid-cards">
+        <div class="item-box">
+          <h3>Galeria de Ilustrações</h3>
+          <p>Podes inserir aqui as tuas imagens da pasta <code>images/</code>.</p>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <!-- CONCURSOS -->
+    <section id="concursos" class="panel inner-panel">
+      <span class="kicker">Prémios &amp; Distinções</span>
+      <h2>Concursos</h2>
+    <!-- CONCURSOS -->
+    <section id="concursos" class="panel inner-panel">
+      <span class="kicker">Prémios &amp; Distinções</span>
+      <h2>Concursos</h2>
+      <p>Participações literárias, menções e distinções alcançadas.</p>
+      <div class="grid-cards">
+        <div class="item-box">
+          <h3>Participações Literárias</h3>
+          <p>Espaço para listar contos premiados, menções honrosas ou antologias.</p>
+        </div>
+      </div>
+    </section>
 
-<footer class="site-footer">
+    <!-- SOBRE -->
+    <section id="sobre" class="panel inner-panel">
+      <span class="kicker">Biografia</span>
+      <h2>Sobre Marylelin Lelinsky</h2>
+      <p>Autora e ilustradora dedicada a criar universos entre a luz e a sombra. Aqui podes colocar a tua biografia completa e o teu percurso artístico.</p>
+    </section>
 
-    <div class="footer-ornament" aria-hidden="true">
-                <svg class="hero-symbol" viewBox="0 0 1650 1800"
-                     xmlns="http://www.w3.org/2000/svg">
-                    <path d="M339 43 C310 65 348 185 416 332 C480 460 600 625 692 657 C725 660 746 576 753 527 C770 300 560 35 373 35 Z
-                    M75 676 C110 620 280 573 380 585 C510 590 640 630 684 702 C530 790 160 800 75 676 Z
-                    M1560 607 C1400 490 1120 510 900 640 C790 710 650 830 550 930 C410 1080 330 1290 370 1480 C410 1680 590 1800 740 1715 C800 1670 820 1580 820 1530 C820 1420 740 1360 660 1420 C600 1470 640 1540 700 1540 C760 1540 770 1480 720 1450
-                    M900 720 C1100 550 1400 520 1550 650 C1660 760 1450 840 1250 840 C1050 840 900 780 820 750
-                    M880 780 C1000 850 1200 930 1270 1090 C1330 1220 1250 1280 1170 1200 C1050 1100 950 930 880 780
-                    M836 408 C780 420 770 510 810 620 C790 540 800 480 840 490 C900 500 880 570 830 620 C920 610 1000 550 1000 500 C1000 440 930 440 900 450 C880 420 860 400 836 408 Z"
-                    fill="none"
-                    stroke="#e6cf88"
-                    stroke-width="24"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"/>
-                    <path d="M600 1650 C480 1600 480 1450 550 1380 C580 1280 720 1260 780 1350 C900 1340 970 1450 940 1530 C920 1580 880 1600 850 1600 M620 1580 C650 1650 740 1650 760 1580 C780 1510 740 1430 690 1440 C640 1450 650 1510 690 1520 C730 1530 740 1480 710 1470"
-                    fill="none"
-                    stroke="#e6cf88"
-                    stroke-width="24"
-                    stroke-linecap="round"/>
-                </svg> </div>
+    <!-- CONTACTO -->
+    <section id="contacto" class="panel inner-panel">
+      <span class="kicker">Correspondência</span>
+      <h2>Contacto</h2>
+      <p>Para parcerias, projetos ou simplesmente para dizer olá.</p>
+      <div class="contact-links">
+        <a href="mailto:marylelinsky@gmail.com">marylelinsky@gmail.com</a>
+        <a href="#">Instagram ✦</a>
+        <a href="#">Facebook ✦</a>
+        <a href="#">Goodreads ✦</a>
+      </div>
+    </section>
+  </main>
 
-    <h3>Correspondência</h3>
+  <footer>
+    © 2026 Marylelin Lelinsky · Todos os direitos reservados.
+  </footer>
 
-    <p>
-        Para parcerias, projetos ou simplesmente para dizer olá.
-    </p>
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
 
-    <p>
-        <a href="mailto:marylelinsky@gmail.com">
-            marylelinsky@gmail.com
-        </a>
-    </p>
+    function openTab(id) {
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
+      panels.forEach(panel => panel.classList.toggle('active', panel.id === id));
+    }
 
-    <div class="footer-socials">
-
-        <a href="https://www.instagram.com/marylelinsky"
-           target="_blank" rel="noopener noreferrer">
-            Instagram
-        </a>
-
-        <span>✦</span>
-
-        <a href="https://www.facebook.com/profile.php?id=61583886328817"
-           target="_blank" rel="noopener noreferrer">
-            Facebook
-        </a>
-
-        <span>✦</span>
-
-        <a href="https://www.goodreads.com/user/show/200414913"
-           target="_blank" rel="noopener noreferrer">
-            Goodreads
-        </a>
-
-    </div>
-
-    <div class="footer-copy">
-        © 2026 Marylelin Lelinsky · Todos os direitos reservados.
-    </div>
-
-</footer>
-
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => openTab(btn.dataset.target));
+    });
+  </script>
 </body>
 </html>
