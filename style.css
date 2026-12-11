@@ -305,7 +305,7 @@ html {
 body {
     background:
         linear-gradient(rgba(16, 10, 16, 0.68), rgba(16, 10, 16, 0.78)),
-        url("../../images/Fundo-rosas.png") center top / cover fixed;
+        url("images/Fundo-rosas.png")
     background-repeat: no-repeat;
     background-color: #100a10;
 }
