@@ -351,3 +351,14 @@ body {
         width: 72px;
     }
 }
+/* Selo original, sem filtros */
+#home .hero-selo {
+    display: block !important;
+    width: 90px !important;
+    height: auto !important;
+    margin: 0 auto 24px !important;
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    object-fit: contain;
+}
