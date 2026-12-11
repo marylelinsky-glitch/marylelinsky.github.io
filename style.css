@@ -362,3 +362,16 @@ body {
     mix-blend-mode: normal !important;
     object-fit: contain;
 }
+/* SELO DA AUTORA */
+#home header img.hero-selo {
+    display: block !important;
+    width: 110px !important;
+    height: auto !important;
+    max-width: 110px !important;
+    margin: 0 auto 25px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    object-fit: contain !important;
+}
