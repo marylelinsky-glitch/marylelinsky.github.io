@@ -1,0 +1,367 @@
+/* =========================================================
+   MARYLELIN LELINSKY | ROYALCORE ASTRAL
+   Ficheiro: style.css (na raiz do repositório)
+========================================================= */
+
+:root {
+  --ink: #100a10;
+  --plum: #281321;
+  --wine: #591d37;
+  --wine-light: #7d3b55;
+  --gold: #b89a65;
+  --gold-light: #e4d1a8;
+  --ivory: #eee5d9;
+  --muted: #c9bcb9;
+  --line: rgba(184, 154, 101, .55);
+  --panel: rgba(22, 12, 21, .88);
+  --shadow: 0 18px 55px rgba(0, 0, 0, .42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--ivory);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  background:
+    linear-gradient(rgba(16, 10, 16, .60), rgba(16, 10, 16, .76)),
+    url("images/Fundo-rosas.png") center top / cover fixed no-repeat,
+    var(--ink);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--gold-light);
+  text-decoration: none;
+  transition: color .2s ease, border-color .2s ease, transform .2s ease, background .2s ease;
+}
+
+a:hover {
+  color: #fff1d2;
+}
+
+#wrapper {
+  width: min(1120px, calc(100% - 36px));
+  min-height: calc(100vh - 36px);
+  margin: 18px auto;
+  padding: clamp(18px, 4vw, 44px);
+  border: 1px solid var(--line);
+  outline: 1px solid rgba(184, 154, 101, .18);
+  outline-offset: -9px;
+  background: rgba(16, 9, 16, .38);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Navegação */
+#nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 8px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+#nav a {
+  color: var(--ivory);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .76rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#nav a:hover {
+  color: var(--gold-light);
+}
+
+#nav span {
+  color: var(--gold);
+  font-size: .8rem;
+}
+
+/* Conteúdo */
+#main {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* Capa */
+.intro {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  overflow: hidden;
+  min-height: 440px;
+}
+
+.intro-copy {
+  padding: clamp(28px, 5vw, 56px) clamp(22px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 15px;
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero-selo {
+  display: block;
+  width: 112px;
+  max-width: 40%;
+  height: auto;
+  margin: 0 auto 18px;
+  object-fit: contain;
+  background: transparent;
+  opacity: 1;
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.intro h1 {
+  margin: 0;
+  color: var(--gold-light);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 1px;
+}
+
+.title-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0 12px;
+  color: var(--gold);
+}
+
+.title-ornament span {
+  width: 55px;
+  height: 1px;
+  background: var(--line);
+}
+
+.hero-quote {
+  max-width: 440px;
+  margin: 0 0 25px;
+  color: var(--ivory);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-style: italic;
+}
+
+.royal-button {
+  display: inline-block;
+  padding: 10px 21px;
+  border: 1px solid var(--gold);
+  background: var(--wine);
+  color: var(--ivory);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .7rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.royal-button:hover {
+  transform: translateY(-2px);
+  background: var(--wine-light);
+}
+
+.hero-image {
+  min-height: 360px;
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Galeria */
+.work-panel,
+.contact-panel {
+  padding: clamp(24px, 4vw, 42px);
+}
+
+.section-heading {
+  margin: 0 0 25px;
+  text-align: center;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+.section-heading h2 {
+  margin: 0 0 9px;
+  color: var(--gold-light);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 400;
+}
+
+.section-heading > p:last-child {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.gallery-item {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: rgba(10, 7, 10, .8);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.045);
+}
+
+.gallery-item span {
+  display: block;
+  padding: 9px 10px;
+  color: var(--ivory);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .68rem;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.contact-note {
+  margin: 0;
+  color: var(--ivory);
+  text-align: center;
+}
+
+.contact-note a {
+  border-bottom: 1px solid var(--gold);
+}
+
+/* Rodapé */
+#footer {
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .68rem;
+  letter-spacing: 1.2px;
+  text-align: center;
+}
+
+#footer p {
+  margin: 0;
+}
+
+/* Tablet e telemóvel */
+@media (max-width: 760px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  #wrapper {
+    width: min(100% - 20px, 640px);
+    margin: 10px auto;
+    padding: 18px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    min-height: 260px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-image img {
+    min-height: 260px;
+    max-height: 430px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  #wrapper {
+    padding: 14px;
+  }
+
+  #nav {
+    gap: 8px 11px;
+  }
+
+  #nav a {
+    font-size: .66rem;
+    letter-spacing: 1.3px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-selo {
+    width: 88px;
+  }
+}
