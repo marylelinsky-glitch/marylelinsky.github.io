@@ -365,3 +365,16 @@ a:hover {
     width: 88px;
   }
 }
+/* SELO DOURADO DA PÁGINA INICIAL */
+.hero-selo {
+    display: block;
+    width: 150px;
+    height: auto;
+    max-width: 45%;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    filter: none;
+}
