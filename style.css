@@ -297,3 +297,30 @@ a {
     grid-template-columns: 1fr;
   }
 }
+/* FUNDO DE ROSAS DOURADAS */
+html {
+    background: #100a10;
+}
+
+body {
+    background:
+        linear-gradient(rgba(16, 10, 16, 0.68), rgba(16, 10, 16, 0.78)),
+        url("../../images/Fundo-rosas.png") center top / cover fixed;
+    background-repeat: no-repeat;
+    background-color: #100a10;
+}
+
+/* Estrutura transparente para deixar ver o fundo */
+#wrapper {
+    background: transparent;
+}
+
+#main {
+    background: transparent;
+}
+
+/* Painéis escuros e elegantes */
+#main > .panel {
+    background: rgba(25, 15, 24, 0.92);
+    border: 1px solid rgba(184, 154, 101, 0.48);
+}
