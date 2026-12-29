@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marylelin Lelinsky — Sempre que conto, tudo fica em silêncio</title>
 <meta name="description" content="Marylelin Lelinsky é uma mulher do Norte que escreve e ilustra mundos onde a saudade floresce. O sonho dos mortos · As luzes da chuva · Saudade é Nome de Flor · O que faz uma bota no céu das melancias?">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
@@ -237,6 +240,21 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
   nav.top{display:none}
   section{padding:6.5rem 1.4rem}
 }
+
+/* blog — o caderno */
+.blog-card{
+  grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;
+  background:linear-gradient(120deg,rgba(169,195,220,.25),rgba(127,181,166,.18));
+  border:1px solid rgba(51,48,43,.12);border-left:5px solid var(--aqua);
+  border-radius:4px;padding:2.2rem 2.4rem;margin-top:.4rem;
+  box-shadow:0 10px 30px rgba(51,48,43,.08);
+}
+.blog-card h3{font-size:1.8rem;font-style:italic}
+.blog-card .genre{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);font-family:'Cinzel',serif;margin:.3rem 0 .8rem}
+.blog-card p{color:var(--ink-soft);max-width:46ch}
+.blog-card a.buy{display:inline-block;margin-top:0;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;border:1px solid var(--gold);padding:.7rem 1.6rem;color:var(--gold);transition:all .4s;white-space:nowrap}
+.blog-card a.buy:hover{background:var(--gold);color:var(--paper)}
+.sobre-tit{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.4em;text-transform:uppercase;color:var(--scarlet);margin-bottom:1rem}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -263,6 +281,7 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
   </div>
   <nav class="top">
     <a href="#mesa">Livros</a>
+    <a href="https://osonhodosmortos.blogspot.com/" target="_blank" rel="noopener">Blog</a>
     <a href="#janela">Ilustração</a>
     <a href="#ceu">Contacto</a>
   </nav>
@@ -309,7 +328,7 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
       <div class="genre">Ficção literária · 2026</div>
       <p class="phrase">Este livro não pede respostas. Pede presença.</p>
       <p class="desc">Uma mansão-sonho, um relógio que devora livros e três crianças que não falam. Uma descida até ao chão — e um jardim no fim.</p>
-      <a class="buy" href="#" title="Substituir pelo link da loja">Comprar</a>
+      <a class="buy" href="https://share.google/ftC4SuHGPdewue82Y" target="_blank" rel="noopener">Comprar</a>
     </article>
 
     <article class="book b-luzes reveal">
@@ -318,7 +337,7 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
       <div class="genre">Romance · 2026</div>
       <p class="phrase">Primeiro o chão. Depois o céu.</p>
       <p class="desc">Glória, Chico e Graça — três vidas atravessadas pela mesma chuva, entre sombras e pequenas revelações, até cada um encontrar o seu caminho.</p>
-      <a class="buy" href="#" title="Substituir pelo link da loja">Comprar</a>
+      <a class="buy" href="https://amzn.eu/d/0fKsKp56" target="_blank" rel="noopener">Comprar</a>
     </article>
 
     <article class="book b-saudade reveal">
@@ -327,7 +346,7 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
       <div class="genre">Literatura infantil · 2025</div>
       <p class="phrase">O amor encontra sempre o caminho de volta.</p>
       <p class="desc">Luís, um gatinho laranja, atravessa um jardim entre as nuvens à procura da flor que partiu. Uma história que cheira a quem já não está.</p>
-      <a class="buy" href="#" title="Substituir pelo link da loja">Comprar</a>
+      <a class="buy" href="https://www.amazon.es/dp/B0FL7C88KK/ref=cm_sw_r_as_gl_apa_gl_i_3CQ70EX8M6D9G8JNAH63?linkCode=ml1&tag=872801-20&linkId=65dcd574bbfc5d9cbc96c878865f77b5&gaOptInStatus=true" target="_blank" rel="noopener">Comprar</a>
     </article>
 
     <article class="book b-bota reveal">
@@ -336,9 +355,18 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
       <div class="genre">Literatura infantil · 2026</div>
       <p class="phrase">Ser livre é poder voltar para onde está o meu coração.</p>
       <p class="desc">Duas botas inseparáveis, uma semente chamada Queixumes e um céu cor-de-rosa. Uma fábula sobre amizade, escolha e pertença.</p>
-      <a class="buy" href="#" title="Substituir pelo link da loja">Comprar</a>
+      <a class="buy" href="https://www.amazon.es/dp/9403901675/ref=cm_sw_r_as_gl_apa_gl_i_ZY62VWKT4K74925NRVR3?linkCode=ml1&tag=872801-20&linkId=46d3b8fc9c21915f5fd285617093f066&gaOptInStatus=true" target="_blank" rel="noopener">Comprar</a>
     </article>
 
+
+    <article class="blog-card reveal">
+      <div style="flex:1;min-width:260px">
+        <h3>O Caderno</h3>
+        <div class="genre">Blog · Onde o tempo ainda nos mastiga</div>
+        <p>Notas de escrita, bastidores dos livros e pensamentos que ainda não encontraram caderno. A mansão também tem uma porta entreaberta para o dia a dia.</p>
+      </div>
+      <a class="buy" href="https://osonhodosmortos.blogspot.com/" target="_blank" rel="noopener">Ler o blog</a>
+    </article>
   </div>
 </section>
 
@@ -442,6 +470,7 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
 <section id="ceu">
   <div class="room-label centered reveal">VII · Céu</div>
   <h2 class="reveal">Se precisares de atravessar a neblina,<br>escreve-me.</h2>
+  <h3 class="sobre-tit reveal">Sobre</h3>
   <p class="bio reveal">Marylelin Lelinsky é uma mulher do Norte. Escreve ficção, poesia e histórias para miúdos; ilustra os seus próprios mundos. Acredita que a saudade é só o amor a dizer que importa — e que todo o chão é uma base para subir.</p>
   <div class="contact reveal">
     <a href="mailto:marylelinsky@gmail.com">marylelinsky@gmail.com</a>
