@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Berço — histórias para miúdos · Marylelin Lelinsky</title>
+<meta name="description" content="Frases dos livros infantis de Marylelin Lelinsky: Saudade é Nome de Flor e O que faz uma bota no céu das melancias?">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="casa.css">
+<style>
+blockquote{font-size:clamp(1.5rem,3.4vw,2.2rem);font-style:italic;font-weight:400;max-width:26ch;line-height:1.5}
+.who{color:var(--gold);font-size:1rem;margin-top:1.2rem;letter-spacing:.1em}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.8rem;margin-top:3.4rem}
+.quote{background:rgba(253,250,244,.85);border-left:3px solid var(--pink);padding:1.3rem;border-radius:0 4px 4px 0;box-shadow:0 8px 22px rgba(51,48,43,.07)}
+.quote p{font-style:italic}
+.quote p::before{content:"« "}.quote p::after{content:" »"}
+.quote span{display:block;margin-top:.6rem;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--lav);font-family:'Cinzel',serif}
+</style>
+</head>
+<body class="sala-berco">
+<canvas id="luz"></canvas>
+<div id="veu"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sim-relogio" viewBox="0 0 120 170">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="60" cy="42" r="28" stroke-width="2"/>
+        <path d="M60 14 v6 M60 64 v6 M32 42 h6 M82 42 h6" stroke-width="1.6"/>
+        <circle cx="60" cy="42" r="2.6" fill="currentColor" stroke="none"/>
+        <path d="M46 78 Q60 94 74 78 Q67 86 60 86 Q53 86 46 78 Z" stroke-width="1.8"/>
+        <path d="M34 24 Q16 40 24 62 Q28 74 22 88" stroke-width="1.2"/>
+        <path d="M86 24 Q104 40 96 62 Q92 74 98 88" stroke-width="1.2"/>
+        <path d="M22 88 q-8 8 -2 18 q4 4 9 0 q4 -10 -7 -18 Z" stroke-width="1.5"/>
+        <path d="M98 88 q8 8 2 18 q-4 4 -9 0 q-4 -10 7 -18 Z" stroke-width="1.5"/>
+        <path d="M40 98 q-5 24 5 42" stroke-width="1.1" opacity=".7"/>
+        <path d="M80 98 q5 24 -5 42" stroke-width="1.1" opacity=".7"/>
+        <path d="M45 140 q-6 8 0 14 q8 2 10 -6 q1 -8 -10 -8 Z" stroke-width="1.4"/>
+        <path d="M75 140 q6 8 0 14 q-8 2 -10 -6 q-1 -8 10 -8 Z" stroke-width="1.4"/>
+      </g>
+    </symbol>
+    <symbol id="sim-brugmansia" viewBox="0 0 100 130">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M50 6 Q47 30 50 46" stroke-width="1.8"/>
+        <path d="M50 46 C40 50 37 64 44 76 Q50 84 57 78 Q64 68 58 54 Q55 48 50 46 Z" stroke-width="1.8"/>
+        <path d="M44 76 Q50 92 50 108 M57 78 Q52 92 50 108" stroke-width="1.1" opacity=".75"/>
+        <path d="M50 108 q-9 6 -4 15 q6 4 10 -1 q3 -9 -6 -14 Z" stroke-width="1.6"/>
+        <path d="M30 22 Q26 34 30 44" stroke-width="1.3"/>
+        <path d="M30 44 q-8 4 -6 14 q3 6 9 4 q6 -4 4 -12 q-2 -5 -7 -6 Z" stroke-width="1.5"/>
+        <path d="M70 30 Q74 42 70 52" stroke-width="1.3"/>
+        <path d="M70 52 q8 4 6 14 q-3 6 -9 4 q-6 -4 -4 -12 q2 -5 7 -6 Z" stroke-width="1.5"/>
+      </g>
+    </symbol>
+    <symbol id="sim-estrela" viewBox="0 0 24 24">
+      <path d="M12 2 Q13 9 22 12 Q13 15 12 22 Q11 15 2 12 Q11 9 12 2 Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+<header>
+  <a class="wordmark" href="index.html" style="color:inherit">
+    <img src="favicon.ico" alt="Libelinha — Marylelin Lelinsky">
+    <div>
+      <div class="name">Marylelin Lelinsky</div>
+      <div class="tag">uma mulher do Norte</div>
+    </div>
+  </a>
+</header>
+<nav class="door-nav" aria-label="As divisões da casa">
+<a class="door-link" href="mesa.html"><span class="door-shape"></span><span>Mesa</span></a>
+<a class="door-link" href="caderno.html"><span class="door-shape"></span><span>Caderno</span></a>
+<a class="door-link" href="porta.html"><span class="door-shape"></span><span>Porta</span></a>
+<a class="door-link active" href="berco.html"><span class="door-shape"></span><span>Berço</span></a>
+<a class="door-link" href="cadeira.html"><span class="door-shape"></span><span>Cadeira</span></a>
+<a class="door-link" href="janela.html"><span class="door-shape"></span><span>Janela</span></a>
+<a class="door-link" href="ceu.html"><span class="door-shape"></span><span>Céu</span></a>
+</nav>
+<main>
+
+<svg class="ornament bl"><use href="#sim-brugmansia"/></svg>
+<svg class="ornament tr"><use href="#sim-brugmansia"/></svg>
+<div class="room-label reveal">IV · Berço</div>
+<blockquote class="reveal">Conto histórias aos miúdos — e, por instantes, o mundo inteiro fica em silêncio.</blockquote>
+<div class="who reveal">— Marylelin Lelinsky</div>
+<div class="quotes">
+  <div class="quote reveal"><p>São estrelas, Luís. Cada uma é como o amor a iluminar-te, lá bem do alto.</p><span>Saudade é Nome de Flor</span></div>
+  <div class="quote reveal"><p>Às vezes o medo precisa só de um abraço especial para se transformar em coragem.</p><span>Saudade é Nome de Flor</span></div>
+  <div class="quote reveal"><p>Ninguém é esquecido, mas também ninguém espera e ninguém fica. Todos seguem o seu caminho.</p><span>O céu das melancias</span></div>
+  <div class="quote reveal"><p>Não precisas de te esconder nas pipocas, dragão. Tu és a tua própria luz.</p><span>O céu das melancias</span></div>
+  <div class="quote reveal"><p>Nem tudo o que gostamos fica connosco. Algumas coisas precisam de voar livres.</p><span>Saudade é Nome de Flor</span></div>
+  <div class="quote reveal"><p>A saudade é só o amor a dizer que ela é importante.</p><span>Saudade é Nome de Flor</span></div>
+</div>
+
+</main>
+<footer class="escuro">
+  <div class="fim">Isto não é o fim.</div>
+  <div>© 2026 Marylelin Lelinsky · <a class="volta" href="index.html">voltar ao hall</a></div>
+
+</footer>
+<script src="casa.js"></script>
+</body>
+</html>

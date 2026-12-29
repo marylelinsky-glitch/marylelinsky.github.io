@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Janela — ilustração · Marylelin Lelinsky</title>
+<meta name="description" content="O atelier de Marylelin Lelinsky: ilustrações em aquarela e concursos.">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="casa.css">
+<style>
+.nota-topo{max-width:58ch;color:var(--ink-soft);font-style:italic;margin-top:1.2rem}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.8rem;margin-top:2.6rem}
+.frames figure{border:9px solid #fff;outline:1px solid rgba(51,48,43,.15);box-shadow:0 12px 28px rgba(51,48,43,.14);background:var(--paper2);overflow:hidden;transition:transform .5s ease}
+.frames figure:hover{transform:scale(1.03) rotate(-.6deg)}
+.frames img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.frames figcaption{font-size:.9rem;color:var(--ink-soft);text-align:center;padding:.7rem;background:#fff}
+.concursos{margin-top:4.5rem}
+.concursos h3{font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1.8rem}
+.concursos .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem}
+.concursos figure{border:9px solid #fff;outline:1px solid rgba(51,48,43,.15);box-shadow:0 12px 28px rgba(51,48,43,.14);overflow:hidden;background:var(--paper2)}
+.concursos img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .8s ease}
+.concursos figure:hover img{transform:scale(1.05)}
+.concursos figcaption{font-size:.88rem;color:var(--ink-soft);text-align:center;padding:.65rem;background:#fff}
+</style>
+</head>
+<body class="sala-janela">
+<canvas id="luz"></canvas>
+<div id="veu"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sim-relogio" viewBox="0 0 120 170">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="60" cy="42" r="28" stroke-width="2"/>
+        <path d="M60 14 v6 M60 64 v6 M32 42 h6 M82 42 h6" stroke-width="1.6"/>
+        <circle cx="60" cy="42" r="2.6" fill="currentColor" stroke="none"/>
+        <path d="M46 78 Q60 94 74 78 Q67 86 60 86 Q53 86 46 78 Z" stroke-width="1.8"/>
+        <path d="M34 24 Q16 40 24 62 Q28 74 22 88" stroke-width="1.2"/>
+        <path d="M86 24 Q104 40 96 62 Q92 74 98 88" stroke-width="1.2"/>
+        <path d="M22 88 q-8 8 -2 18 q4 4 9 0 q4 -10 -7 -18 Z" stroke-width="1.5"/>
+        <path d="M98 88 q8 8 2 18 q-4 4 -9 0 q-4 -10 7 -18 Z" stroke-width="1.5"/>
+        <path d="M40 98 q-5 24 5 42" stroke-width="1.1" opacity=".7"/>
+        <path d="M80 98 q5 24 -5 42" stroke-width="1.1" opacity=".7"/>
+        <path d="M45 140 q-6 8 0 14 q8 2 10 -6 q1 -8 -10 -8 Z" stroke-width="1.4"/>
+        <path d="M75 140 q6 8 0 14 q-8 2 -10 -6 q-1 -8 10 -8 Z" stroke-width="1.4"/>
+      </g>
+    </symbol>
+    <symbol id="sim-brugmansia" viewBox="0 0 100 130">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M50 6 Q47 30 50 46" stroke-width="1.8"/>
+        <path d="M50 46 C40 50 37 64 44 76 Q50 84 57 78 Q64 68 58 54 Q55 48 50 46 Z" stroke-width="1.8"/>
+        <path d="M44 76 Q50 92 50 108 M57 78 Q52 92 50 108" stroke-width="1.1" opacity=".75"/>
+        <path d="M50 108 q-9 6 -4 15 q6 4 10 -1 q3 -9 -6 -14 Z" stroke-width="1.6"/>
+        <path d="M30 22 Q26 34 30 44" stroke-width="1.3"/>
+        <path d="M30 44 q-8 4 -6 14 q3 6 9 4 q6 -4 4 -12 q-2 -5 -7 -6 Z" stroke-width="1.5"/>
+        <path d="M70 30 Q74 42 70 52" stroke-width="1.3"/>
+        <path d="M70 52 q8 4 6 14 q-3 6 -9 4 q-6 -4 -4 -12 q2 -5 7 -6 Z" stroke-width="1.5"/>
+      </g>
+    </symbol>
+    <symbol id="sim-estrela" viewBox="0 0 24 24">
+      <path d="M12 2 Q13 9 22 12 Q13 15 12 22 Q11 15 2 12 Q11 9 12 2 Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+<header>
+  <a class="wordmark" href="index.html" style="color:inherit">
+    <img src="favicon.ico" alt="Libelinha — Marylelin Lelinsky">
+    <div>
+      <div class="name">Marylelin Lelinsky</div>
+      <div class="tag">uma mulher do Norte</div>
+    </div>
+  </a>
+</header>
+<nav class="door-nav" aria-label="As divisões da casa">
+<a class="door-link" href="mesa.html"><span class="door-shape"></span><span>Mesa</span></a>
+<a class="door-link" href="caderno.html"><span class="door-shape"></span><span>Caderno</span></a>
+<a class="door-link" href="porta.html"><span class="door-shape"></span><span>Porta</span></a>
+<a class="door-link" href="berco.html"><span class="door-shape"></span><span>Berço</span></a>
+<a class="door-link" href="cadeira.html"><span class="door-shape"></span><span>Cadeira</span></a>
+<a class="door-link active" href="janela.html"><span class="door-shape"></span><span>Janela</span></a>
+<a class="door-link" href="ceu.html"><span class="door-shape"></span><span>Céu</span></a>
+</nav>
+<main>
+
+<svg class="ornament tl"><use href="#sim-brugmansia"/></svg>
+<svg class="ornament br"><use href="#sim-brugmansia"/></svg>
+<div class="room-label reveal">VI · Janela</div>
+<h2 class="reveal" style="font-size:clamp(1.8rem,4vw,2.6rem);font-style:italic">Ilustração</h2>
+<p class="nota-topo reveal">Desenho e pinto desde sempre — aquarela, paciência e bichos que falam. As capas desta casa são feitas à mão, neste atelier.</p>
+<div class="frames">
+  <figure class="reveal"><img src="images/atelier/Ilustracao1.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+  <figure class="reveal"><img src="images/atelier/Ilustracao2.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+  <figure class="reveal"><img src="images/atelier/Ilustracao3.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+  <figure class="reveal"><img src="images/atelier/Ilustracao4.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+  <figure class="reveal"><img src="images/atelier/Ilustracao5.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+</div>
+<div class="concursos">
+  <h3 class="reveal">Concursos &amp; percursos</h3>
+  <div class="grid">
+    <figure class="reveal"><img src="images/concursos/matilde-rosa-araujo-01.jpeg" alt="Concurso Matilde Rosa Araújo" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Matilde Rosa Araújo</figcaption></figure>
+    <figure class="reveal"><img src="images/concursos/matilde-rosa-araujo-02.jpeg" alt="Concurso Matilde Rosa Araújo" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Matilde Rosa Araújo</figcaption></figure>
+    <figure class="reveal"><img src="images/concursos/pingo-doce-dragao-01.png" alt="Concurso Pingo Doce — o dragão" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Pingo Doce · o dragão das pipocas</figcaption></figure>
+    <figure class="reveal"><img src="images/concursos/pingo-doce-dragao-02.jpeg" alt="Concurso Pingo Doce — o dragão" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Pingo Doce · o dragão das pipocas</figcaption></figure>
+  </div>
+</div>
+
+</main>
+<footer class="escuro">
+  <div class="fim">Isto não é o fim.</div>
+  <div>© 2026 Marylelin Lelinsky · <a class="volta" href="index.html">voltar ao hall</a></div>
+
+</footer>
+<script src="casa.js"></script>
+</body>
+</html>

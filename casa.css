@@ -1,0 +1,107 @@
+:root{
+  --paper:#F6F1E8; --paper2:#EFE7D8; --card:#FDFAF4;
+  --ink:#33302B; --ink-soft:#6B6157;
+  --lav:#8B7CA6; --aqua:#7FB5A6; --pink:#E5A0AC; --yellow:#E3B94E;
+  --blue:#A9C3DC; --scarlet:#A3272C; --gold:#A9853D; --dark:#17130F;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:'Cormorant Garamond',serif; font-size:20px; line-height:1.7;
+  min-height:100vh; overflow-x:hidden;
+}
+::selection{background:var(--scarlet);color:var(--paper)}
+h1,h2,h3{font-weight:500}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:var(--scarlet)}
+
+/* véu de neblina entre divisões */
+#veu{
+  position:fixed;inset:0;z-index:200;pointer-events:none;opacity:1;
+  background:linear-gradient(180deg,rgba(223,231,240,.0),rgba(214,222,235,.9) 35%,rgba(207,196,222,.9) 65%,rgba(223,231,240,0));
+  backdrop-filter:blur(2px);
+}
+#veu.aflor{transition:opacity .45s ease;opacity:1}
+#veu.transparente{transition:opacity .7s ease;opacity:0}
+
+/* luzes da chuva */
+#luz{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* aquarelas de ambiente */
+body::before{content:"";position:fixed;filter:blur(110px);opacity:.2;pointer-events:none;z-index:0;border-radius:50%;width:55vw;height:55vw}
+.sala-entrada::before{background:var(--blue);top:-15vw;left:-12vw}
+.sala-mesa::before{background:var(--pink);top:20vh;right:-18vw}
+.sala-caderno::before{background:var(--aqua);bottom:-10vh;left:8vw}
+.sala-berco::before{background:var(--pink);top:-12vw;right:6vw;opacity:.16}
+.sala-cadeira::before{background:var(--blue);top:10vh;left:-15vw}
+.sala-janela::before{background:var(--aqua);top:-10vh;right:-10vw}
+.sala-ceu::before{background:var(--lav);opacity:.24;top:-15vh;left:20vw}
+
+/* ---------- topo ---------- */
+header{
+  position:relative;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  padding:1.2rem 2rem .4rem;
+}
+.wordmark{display:flex;align-items:center;gap:.8rem}
+.wordmark img{width:46px;height:46px;animation:hoverfly 7s ease-in-out infinite}
+@keyframes hoverfly{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.wordmark .name{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.wordmark .tag{font-size:.85rem;color:var(--lav);font-style:italic}
+
+/* ---------- portas de navegação ---------- */
+.door-nav{display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;padding:.6rem 1rem 1rem;position:relative;z-index:50}
+.door-link{display:flex;flex-direction:column;align-items:center;gap:.35rem;color:var(--ink-soft);
+  font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.door-link .door-shape{
+  width:24px;height:38px;border:2px solid currentColor;border-radius:12px 12px 2px 2px;
+  position:relative;transition:all .35s ease;
+}
+.door-shape::after{content:"";position:absolute;right:4px;top:50%;width:3.5px;height:3.5px;border-radius:50%;background:currentColor;transform:translateY(-50%)}
+.door-link:hover{color:var(--scarlet)}
+.door-link:hover .door-shape{background:rgba(169,133,61,.18)}
+.door-link.active{color:var(--scarlet);opacity:1}
+.door-link.active .door-shape{background:var(--gold);border-color:var(--gold);box-shadow:0 0 14px rgba(169,133,61,.55)}
+
+/* ---------- conteúdo ---------- */
+main{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:4rem 2rem 5rem}
+.room-label{
+  font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--scarlet);margin-bottom:1.2rem;display:flex;align-items:center;gap:1rem;
+}
+.room-label::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,var(--scarlet),transparent)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* ornamentos — símbolos dourados */
+.ornament{position:absolute;width:120px;height:auto;color:var(--gold);opacity:.28;z-index:0;pointer-events:none}
+.ornament.relogio{width:100px}
+.tl{top:1.6rem;left:1.4rem}
+.tr{top:1.6rem;right:1.4rem;transform:scaleX(-1)}
+.bl{bottom:1.6rem;left:1.4rem;transform:scaleY(-1)}
+.br{bottom:1.6rem;right:1.4rem;transform:scale(-1)}
+main{position:relative}
+
+/* botões */
+.buy{
+  display:inline-block;font-family:'Cinzel',serif;font-size:.72rem;
+  letter-spacing:.25em;text-transform:uppercase;border:1px solid var(--gold);
+  padding:.65rem 1.5rem;color:var(--gold);transition:all .4s;
+}
+.buy:hover{background:var(--gold);color:var(--paper)}
+
+/* rodapé */
+footer{position:relative;z-index:2;text-align:center;padding:3rem 2rem 4rem;color:var(--rose);font-style:italic}
+footer .fim{font-family:'Cinzel',serif;letter-spacing:.4em;text-transform:uppercase;font-size:.75rem;color:var(--gold);margin-bottom:1rem}
+footer small{display:block;margin-top:1.2rem;color:#8d8271;font-size:.85rem;font-style:normal}
+footer a.volta{font-style:normal}
+footer img.selo{width:64px;margin:0 auto 1.2rem;display:block;opacity:.9}
+footer.escuro{background:#241F30;color:#C09A94}
+footer.escuro small{color:#6b5f50}
+
+@media(max-width:700px){
+  body{font-size:18px}
+  main{padding:2.5rem 1.3rem 4rem}
+  header{justify-content:center;text-align:center}
+}

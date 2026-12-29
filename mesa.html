@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Mesa — os livros · Marylelin Lelinsky</title>
+<meta name="description" content="Os livros de Marylelin Lelinsky: O sonho dos mortos, As luzes da chuva, Saudade é Nome de Flor, O que faz uma bota no céu das melancias?">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="casa.css">
+<style>
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2.2rem;margin-top:2.6rem}
+.book{background:var(--card);border:1px solid rgba(51,48,43,.12);border-radius:4px;padding:1.5rem 1.5rem 2rem;
+  box-shadow:0 10px 30px rgba(51,48,43,.08);display:flex;flex-direction:column;transition:transform .5s ease,box-shadow .5s ease}
+.book:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(51,48,43,.15)}
+.book .cover{aspect-ratio:3/4;overflow:hidden;border-radius:3px;margin-bottom:1.3rem;border:1px solid rgba(51,48,43,.1);background:var(--paper2)}
+.book .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.book:hover .cover img{transform:scale(1.04)}
+.book h3{font-size:1.5rem}
+.book .genre{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);font-family:'Cinzel',serif;margin:.25rem 0 .9rem}
+.book p.phrase{font-style:italic;margin-bottom:.8rem}
+.book p.phrase::before{content:"« "}.book p.phrase::after{content:" »"}
+.book p.desc{font-size:1rem;color:var(--ink-soft);flex:1}
+.book .buy{margin-top:1.3rem;align-self:flex-start}
+.b-sonho{border-top:5px solid var(--dark)}.b-luzes{border-top:5px solid var(--blue)}
+.b-saudade{border-top:5px solid var(--lav)}.b-bota{border-top:5px solid var(--pink)}
+.blog-card{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;
+  background:linear-gradient(120deg,rgba(169,195,220,.25),rgba(127,181,166,.18));
+  border:1px solid rgba(51,48,43,.12);border-left:5px solid var(--aqua);
+  border-radius:4px;padding:2rem 2.2rem;box-shadow:0 10px 30px rgba(51,48,43,.08)}
+.blog-card h3{font-size:1.7rem;font-style:italic}
+.blog-card .genre{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);font-family:'Cinzel',serif;margin:.25rem 0 .7rem}
+.blog-card p{color:var(--ink-soft);max-width:46ch}
+</style>
+</head>
+<body class="sala-mesa">
+<canvas id="luz"></canvas>
+<div id="veu"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sim-relogio" viewBox="0 0 120 170">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="60" cy="42" r="28" stroke-width="2"/>
+        <path d="M60 14 v6 M60 64 v6 M32 42 h6 M82 42 h6" stroke-width="1.6"/>
+        <circle cx="60" cy="42" r="2.6" fill="currentColor" stroke="none"/>
+        <path d="M46 78 Q60 94 74 78 Q67 86 60 86 Q53 86 46 78 Z" stroke-width="1.8"/>
+        <path d="M34 24 Q16 40 24 62 Q28 74 22 88" stroke-width="1.2"/>
+        <path d="M86 24 Q104 40 96 62 Q92 74 98 88" stroke-width="1.2"/>
+        <path d="M22 88 q-8 8 -2 18 q4 4 9 0 q4 -10 -7 -18 Z" stroke-width="1.5"/>
+        <path d="M98 88 q8 8 2 18 q-4 4 -9 0 q-4 -10 7 -18 Z" stroke-width="1.5"/>
+        <path d="M40 98 q-5 24 5 42" stroke-width="1.1" opacity=".7"/>
+        <path d="M80 98 q5 24 -5 42" stroke-width="1.1" opacity=".7"/>
+        <path d="M45 140 q-6 8 0 14 q8 2 10 -6 q1 -8 -10 -8 Z" stroke-width="1.4"/>
+        <path d="M75 140 q6 8 0 14 q-8 2 -10 -6 q-1 -8 10 -8 Z" stroke-width="1.4"/>
+      </g>
+    </symbol>
+    <symbol id="sim-brugmansia" viewBox="0 0 100 130">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M50 6 Q47 30 50 46" stroke-width="1.8"/>
+        <path d="M50 46 C40 50 37 64 44 76 Q50 84 57 78 Q64 68 58 54 Q55 48 50 46 Z" stroke-width="1.8"/>
+        <path d="M44 76 Q50 92 50 108 M57 78 Q52 92 50 108" stroke-width="1.1" opacity=".75"/>
+        <path d="M50 108 q-9 6 -4 15 q6 4 10 -1 q3 -9 -6 -14 Z" stroke-width="1.6"/>
+        <path d="M30 22 Q26 34 30 44" stroke-width="1.3"/>
+        <path d="M30 44 q-8 4 -6 14 q3 6 9 4 q6 -4 4 -12 q-2 -5 -7 -6 Z" stroke-width="1.5"/>
+        <path d="M70 30 Q74 42 70 52" stroke-width="1.3"/>
+        <path d="M70 52 q8 4 6 14 q-3 6 -9 4 q-6 -4 -4 -12 q2 -5 7 -6 Z" stroke-width="1.5"/>
+      </g>
+    </symbol>
+    <symbol id="sim-estrela" viewBox="0 0 24 24">
+      <path d="M12 2 Q13 9 22 12 Q13 15 12 22 Q11 15 2 12 Q11 9 12 2 Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+<header>
+  <a class="wordmark" href="index.html" style="color:inherit">
+    <img src="favicon.ico" alt="Libelinha — Marylelin Lelinsky">
+    <div>
+      <div class="name">Marylelin Lelinsky</div>
+      <div class="tag">uma mulher do Norte</div>
+    </div>
+  </a>
+</header>
+<nav class="door-nav" aria-label="As divisões da casa">
+<a class="door-link active" href="mesa.html"><span class="door-shape"></span><span>Mesa</span></a>
+<a class="door-link" href="caderno.html"><span class="door-shape"></span><span>Caderno</span></a>
+<a class="door-link" href="porta.html"><span class="door-shape"></span><span>Porta</span></a>
+<a class="door-link" href="berco.html"><span class="door-shape"></span><span>Berço</span></a>
+<a class="door-link" href="cadeira.html"><span class="door-shape"></span><span>Cadeira</span></a>
+<a class="door-link" href="janela.html"><span class="door-shape"></span><span>Janela</span></a>
+<a class="door-link" href="ceu.html"><span class="door-shape"></span><span>Céu</span></a>
+</nav>
+<main>
+
+<svg class="ornament relogio tl"><use href="#sim-relogio"/></svg>
+<svg class="ornament tr"><use href="#sim-brugmansia"/></svg>
+<svg class="ornament bl"><use href="#sim-brugmansia"/></svg>
+<div class="room-label reveal">I · Mesa</div>
+<h2 class="reveal" style="font-size:clamp(1.8rem,4vw,2.6rem);font-style:italic">Os livros</h2>
+<div class="books">
+  <article class="book b-sonho reveal">
+    <div class="cover"><img src="images/Sonho-dos-mortos.jpg" alt="Capa de O sonho dos mortos" loading="lazy" onerror="this.style.display='none'"></div>
+    <h3>O sonho dos mortos</h3><div class="genre">Ficção literária · 2026</div>
+    <p class="phrase">Este livro não pede respostas. Pede presença.</p>
+    <p class="desc">Uma mansão-sonho, um relógio que devora livros e três crianças que não falam. Uma descida até ao chão — e um jardim no fim.</p>
+    <a class="buy" href="https://share.google/ftC4SuHGPdewue82Y" target="_blank" rel="noopener">Comprar</a>
+  </article>
+  <article class="book b-luzes reveal">
+    <div class="cover"><img src="images/luzes-da-chuva.jpg" alt="Capa de As luzes da chuva" loading="lazy" onerror="this.style.display='none'"></div>
+    <h3>As luzes da chuva</h3><div class="genre">Romance · 2026</div>
+    <p class="phrase">Primeiro o chão. Depois o céu.</p>
+    <p class="desc">Glória, Chico e Graça — três vidas atravessadas pela mesma chuva, entre sombras e pequenas revelações, até cada um encontrar o seu caminho.</p>
+    <a class="buy" href="https://amzn.eu/d/0fKsKp56" target="_blank" rel="noopener">Comprar</a>
+  </article>
+  <article class="book b-saudade reveal">
+    <div class="cover"><img src="images/Saudade-flor.jpg" alt="Capa de Saudade é Nome de Flor" loading="lazy" onerror="this.style.display='none'"></div>
+    <h3>Saudade é Nome de Flor</h3><div class="genre">Literatura infantil · 2025</div>
+    <p class="phrase">O amor encontra sempre o caminho de volta.</p>
+    <p class="desc">Luís, um gatinho laranja, atravessa um jardim entre as nuvens à procura da flor que partiu. Uma história que cheira a quem já não está.</p>
+    <a class="buy" href="https://www.amazon.es/dp/B0FL7C88KK/ref=cm_sw_r_as_gl_apa_gl_i_3CQ70EX8M6D9G8JNAH63?linkCode=ml1&tag=872801-20&linkId=65dcd574bbfc5d9cbc96c878865f77b5&gaOptInStatus=true" target="_blank" rel="noopener">Comprar</a>
+  </article>
+  <article class="book b-bota reveal">
+    <div class="cover"><img src="images/Bota-melancias.PNG" alt="Capa de O que faz uma bota no céu das melancias?" loading="lazy" onerror="this.style.display='none'"></div>
+    <h3>O que faz uma bota no céu das melancias?</h3><div class="genre">Literatura infantil · 2026</div>
+    <p class="phrase">Ser livre é poder voltar para onde está o meu coração.</p>
+    <p class="desc">Duas botas inseparáveis, uma semente chamada Queixumes e um céu cor-de-rosa. Uma fábula sobre amizade, escolha e pertença.</p>
+    <a class="buy" href="https://www.amazon.es/dp/9403901675/ref=cm_sw_r_as_gl_apa_gl_i_ZY62VWKT4K74925NRVR3?linkCode=ml1&tag=872801-20&linkId=46d3b8fc9c21915f5fd285617093f066&gaOptInStatus=true" target="_blank" rel="noopener">Comprar</a>
+  </article>
+  <article class="blog-card reveal">
+    <div style="flex:1;min-width:260px">
+      <h3>O Caderno</h3><div class="genre">Blog · Onde o tempo ainda nos mastiga</div>
+      <p>Notas de escrita, bastidores dos livros e pensamentos que ainda não encontraram caderno. A mansão também tem uma porta entreaberta para o dia a dia.</p>
+    </div>
+    <a class="buy" href="https://osonhodosmortos.blogspot.com/" target="_blank" rel="noopener">Ler o blog</a>
+  </article>
+</div>
+
+</main>
+<footer class="escuro">
+  <div class="fim">Isto não é o fim.</div>
+  <div>© 2026 Marylelin Lelinsky · <a class="volta" href="index.html">voltar ao hall</a></div>
+
+</footer>
+<script src="casa.js"></script>
+</body>
+</html>
