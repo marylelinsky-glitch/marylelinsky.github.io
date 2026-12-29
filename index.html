@@ -12,26 +12,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="casa.css">
 <style>
+/* o Hall à noite: a casa iluminada por dentro */
 body.sala-entrada{
-  background:linear-gradient(180deg,rgba(246,241,232,.86),rgba(246,241,232,.93)),
-             url('images/entrada.jpg') center/cover no-repeat fixed;
+  background:
+    linear-gradient(180deg,rgba(19,15,26,.90),rgba(24,19,32,.94)),
+    url('images/entrada.jpg') center/cover no-repeat fixed;
+  color:#EFE8DC;
 }
+.wordmark .name{color:#F3ECDF}
+.wordmark .tag{color:#C9B8DE}
 .hall{text-align:center;padding-top:2rem}
-.hall img.libelinha{width:120px;margin-bottom:1.8rem;animation:hoverfly 6s ease-in-out infinite}
-.hall h1{font-size:clamp(2rem,5vw,3.4rem);font-style:italic;font-weight:400;max-width:22ch;margin:0 auto;line-height:1.35}
-.hall .sub{margin-top:1.4rem;color:var(--ink-soft);font-size:1.12rem;max-width:52ch;margin-left:auto;margin-right:auto}
-.hall .norte{margin-top:.5rem;color:var(--lav);font-style:italic}
+.hall img.libelinha{width:120px;margin-bottom:1.8rem;animation:hoverfly 6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(227,185,78,.55))}
+.hall h1{font-size:clamp(2rem,5vw,3.4rem);font-style:italic;font-weight:400;max-width:22ch;margin:0 auto;line-height:1.35;color:#F6F1E8;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.hall .sub{margin-top:1.4rem;color:#CFC3D6;font-size:1.12rem;max-width:52ch;margin-left:auto;margin-right:auto}
+.hall .norte{margin-top:.5rem;color:#D9C08A;font-style:italic}
+
+/* as sete portas luminosas — luz acesa no corredor */
 .hall-doors{display:flex;flex-wrap:wrap;gap:2.4rem;justify-content:center;margin-top:4rem}
-.hall-door{display:flex;flex-direction:column;align-items:center;gap:.8rem;color:var(--ink-soft);
+.hall-door{display:flex;flex-direction:column;align-items:center;gap:.8rem;color:#D8CCB4;
   font-family:'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem}
-.hall-door .dshape{width:82px;height:126px;border:3px solid var(--ink-soft);border-radius:42px 42px 4px 4px;
-  position:relative;transition:all .45s ease;background:rgba(253,250,244,.6)}
-.dshape .num{position:absolute;top:.55rem;left:50%;transform:translateX(-50%);font-size:.6rem;letter-spacing:.05em;color:var(--gold)}
-.dshape::after{content:"";position:absolute;right:7px;top:50%;width:4.5px;height:4.5px;border-radius:50%;background:currentColor;transform:translateY(-50%)}
-.hall-door small{font-family:'Cormorant Garamond',serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:.95rem}
-.hall-door:hover .dshape{border-color:var(--gold);background:rgba(169,133,61,.12);box-shadow:0 10px 26px rgba(51,48,43,.16);transform:translateY(-5px)}
-.hall-door.misterio .dshape{border-color:var(--lav);background:rgba(70,58,94,.08)}
-.hall-door.misterio:hover .dshape{border-color:var(--lav);box-shadow:0 10px 26px rgba(70,58,94,.25);background:rgba(70,58,94,.14)}
+.hall-door .dshape{width:82px;height:126px;border:2px solid rgba(246,241,232,.75);border-radius:42px 42px 4px 4px;
+  position:relative;transition:all .45s ease;
+  background:linear-gradient(180deg,rgba(255,241,205,.96),rgba(227,185,78,.82));
+  box-shadow:0 0 26px rgba(227,185,78,.5),0 0 70px rgba(227,185,78,.22),inset 0 0 22px rgba(255,250,230,.9)}
+.dshape .num{position:absolute;top:.55rem;left:50%;transform:translateX(-50%);font-size:.6rem;letter-spacing:.05em;color:#7A5C22}
+.dshape::after{content:"";position:absolute;right:7px;top:50%;width:4.5px;height:4.5px;border-radius:50%;background:#5C4520;transform:translateY(-50%)}
+.hall-door small{font-family:'Cormorant Garamond',serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:.95rem;color:#BBAF9C}
+.hall-door:hover .dshape{transform:translateY(-6px);box-shadow:0 0 40px rgba(227,185,78,.75),0 0 100px rgba(227,185,78,.35),inset 0 0 26px rgba(255,250,230,1)}
+
+/* a Porta: luz de crepúsculo, lavanda */
+.hall-door.misterio{color:#CDC0DE}
+.hall-door.misterio .dshape{background:linear-gradient(180deg,rgba(226,214,244,.95),rgba(151,131,190,.85));border-color:rgba(235,227,248,.8);
+  box-shadow:0 0 26px rgba(158,134,205,.55),0 0 70px rgba(158,134,205,.25),inset 0 0 22px rgba(240,232,250,.9)}
+.hall-door.misterio .dshape::after{background:#4A3B63}
+.hall-door.misterio .dshape .num{color:#584A75}
+.hall-door.misterio small{color:#A99ABE}
+.hall-door.misterio:hover .dshape{box-shadow:0 0 44px rgba(170,144,220,.8),0 0 110px rgba(170,144,220,.4),inset 0 0 26px rgba(242,235,252,1)}
 </style>
 </head>
 <body class="sala-entrada">
