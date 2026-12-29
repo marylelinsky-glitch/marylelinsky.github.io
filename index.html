@@ -10,65 +10,64 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#17130F; --bg2:#1E1A15; --ink:#3a332b;
-  --gold:#B08D4A; --gold-soft:#D8CBB2; --cream:#E8DCC8;
-  --rose:#C09A94; --scarlet:#A3272C;
-  --aqua:#7FB5A6; --violet:#8B7CA6; --blue:#C7D8EC;
-  --yellow:#E8C34A; --lilac:#B9A7D9;
+  --paper:#F6F1E8; --paper2:#EFE7D8; --card:#FDFAF4;
+  --ink:#33302B; --ink-soft:#6B6157;
+  --lav:#8B7CA6; --aqua:#7FB5A6; --pink:#E5A0AC; --yellow:#E3B94E;
+  --blue:#A9C3DC; --scarlet:#A3272C; --gold:#A9853D; --dark:#17130F;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  background:var(--bg); color:var(--cream);
+  background:var(--paper); color:var(--ink);
   font-family:'Cormorant Garamond',serif; font-size:20px; line-height:1.7;
   overflow-x:hidden;
 }
-::selection{background:var(--scarlet);color:var(--cream)}
+::selection{background:var(--scarlet);color:var(--paper)}
 h1,h2,h3{font-weight:500}
 a{color:var(--gold);text-decoration:none}
-a:hover{color:var(--cream)}
+a:hover{color:var(--scarlet)}
 
-/* ---------- canvas de luz ---------- */
+/* ---------- luzes da chuva ---------- */
 #luz{position:fixed;inset:0;z-index:1;pointer-events:none}
 
-/* ---------- nevoeiro ---------- */
-.fog{position:absolute;border-radius:50%;filter:blur(90px);opacity:.10;pointer-events:none}
-.fog-a{width:60vw;height:60vw;background:var(--blue);top:-20vw;left:-15vw;animation:drift 34s ease-in-out infinite alternate}
-.fog-b{width:50vw;height:50vw;background:var(--violet);top:20vh;right:-20vw;animation:drift 41s ease-in-out infinite alternate-reverse}
-.fog-c{width:45vw;height:45vw;background:var(--aqua);bottom:-10vh;left:10vw;animation:drift 38s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,-4vh) scale(1.15)}}
+/* ---------- aquarela de fundo ---------- */
+.wash{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35;pointer-events:none}
+.wash-a{width:55vw;height:55vw;background:var(--blue);top:-15vw;left:-12vw;animation:drift 36s ease-in-out infinite alternate}
+.wash-b{width:45vw;height:45vw;background:var(--pink);top:30vh;right:-18vw;animation:drift 42s ease-in-out infinite alternate-reverse}
+.wash-c{width:40vw;height:40vw;background:var(--yellow);opacity:.22;bottom:-8vh;left:12vw;animation:drift 39s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(5vw,-4vh) scale(1.12)}}
 
 /* ---------- header ---------- */
 header{
   position:fixed;top:0;left:0;right:0;z-index:50;
   display:flex;justify-content:space-between;align-items:center;
-  padding:1.1rem 2rem;
-  background:linear-gradient(180deg,rgba(23,19,15,.92),rgba(23,19,15,0));
+  padding:1rem 2rem;
+  background:linear-gradient(180deg,rgba(246,241,232,.95),rgba(246,241,232,0));
 }
 .wordmark{display:flex;align-items:center;gap:.9rem}
 .wordmark svg{width:44px;height:44px;animation:hoverfly 7s ease-in-out infinite}
 @keyframes hoverfly{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(2deg)}}
-.wordmark .name{font-family:'Cinzel',serif;font-size:1.05rem;letter-spacing:.32em;color:var(--gold-soft);text-transform:uppercase}
-.wordmark .tag{font-size:.85rem;color:var(--rose);letter-spacing:.08em;font-style:italic}
+.wordmark .name{font-family:'Cinzel',serif;font-size:1.05rem;letter-spacing:.32em;color:var(--ink);text-transform:uppercase}
+.wordmark .tag{font-size:.85rem;color:var(--lav);letter-spacing:.08em;font-style:italic}
 nav.top a{
   font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--gold-soft);margin-left:1.6rem;opacity:.85;
+  color:var(--ink-soft);margin-left:1.6rem;
 }
-nav.top a:hover{color:var(--gold);opacity:1}
+nav.top a:hover{color:var(--scarlet)}
 
-/* ---------- navegação lateral (os cômodos) ---------- */
+/* ---------- cômodos ---------- */
 #rooms{
   position:fixed;right:1.4rem;top:50%;transform:translateY(-50%);z-index:50;
   display:flex;flex-direction:column;gap:1.15rem;
 }
 #rooms a{
   display:flex;align-items:center;gap:.7rem;justify-content:flex-end;
-  color:var(--rose);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
-  font-family:'Cinzel',serif;opacity:.55;transition:opacity .3s;
+  color:var(--ink-soft);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+  font-family:'Cinzel',serif;opacity:.6;transition:opacity .3s;
 }
-#rooms a span.dot{width:7px;height:7px;border-radius:50%;background:var(--rose);transition:all .3s}
-#rooms a.active{opacity:1;color:var(--gold)}
-#rooms a.active span.dot{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+#rooms a span.dot{width:7px;height:7px;border-radius:50%;background:var(--ink-soft);transition:all .3s}
+#rooms a.active{opacity:1;color:var(--scarlet)}
+#rooms a.active span.dot{background:var(--scarlet);box-shadow:0 0 10px rgba(163,39,44,.5)}
 @media(max-width:900px){#rooms{display:none}}
 
 /* ---------- secções ---------- */
@@ -78,52 +77,74 @@ section{position:relative;z-index:2;padding:9rem 2rem;max-width:1100px;margin:0 
   color:var(--scarlet);margin-bottom:1.2rem;display:flex;align-items:center;gap:1rem;
 }
 .room-label::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,var(--scarlet),transparent)}
+.room-label.centered{justify-content:center}
+.room-label.centered::before{content:"";height:1px;width:70px;background:linear-gradient(-90deg,var(--scarlet),transparent)}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity 1.1s ease,transform 1.1s ease}
 .reveal.vis{opacity:1;transform:none}
 
-/* ---------- CHÃO (hero) ---------- */
-#chao{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:100%}
+/* ---------- CHÃO ---------- */
+#chao{
+  min-height:100vh;max-width:100%;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  background:
+    linear-gradient(180deg,rgba(246,241,232,.82),rgba(246,241,232,.96)),
+    url('images/hero.png') center/cover no-repeat;
+}
 #chao .libelinha-hero{width:130px;margin-bottom:2.2rem;animation:hoverfly 6s ease-in-out infinite}
-#chao h1{font-size:clamp(2rem,5.2vw,3.6rem);font-style:italic;font-weight:400;color:var(--cream);max-width:20ch;line-height:1.35}
-#chao .sub{margin-top:1.6rem;color:var(--gold-soft);font-size:1.15rem;letter-spacing:.06em;max-width:52ch}
-#chao .norte{margin-top:.6rem;color:var(--rose);font-size:1rem;font-style:italic}
-.scroll-hint{position:absolute;bottom:2.4rem;left:50%;transform:translateX(-50%);color:var(--gold);font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;animation:pulse 3s ease-in-out infinite}
+#chao h1{font-size:clamp(2rem,5.2vw,3.6rem);font-style:italic;font-weight:400;max-width:20ch;line-height:1.35}
+#chao .sub{margin-top:1.6rem;color:var(--ink-soft);font-size:1.15rem;letter-spacing:.06em;max-width:52ch}
+#chao .norte{margin-top:.6rem;color:var(--lav);font-size:1rem;font-style:italic}
+.scroll-hint{position:absolute;bottom:2.4rem;left:50%;transform:translateX(-50%);color:var(--scarlet);font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
 
-/* ---------- MESA (livros) ---------- */
-.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.2rem;margin-top:3rem}
+/* ---------- MESA ---------- */
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.2rem;margin-top:3rem}
 .book{
-  background:linear-gradient(160deg,rgba(216,203,178,.05),rgba(216,203,178,.015));
-  border:1px solid rgba(176,141,74,.25);border-radius:4px;padding:2.4rem 2rem;
-  position:relative;overflow:hidden;transition:transform .5s ease,border-color .5s ease;
+  background:var(--card);border-radius:4px;padding:1.6rem 1.6rem 2.2rem;
+  border:1px solid rgba(51,48,43,.12);
+  box-shadow:0 10px 30px rgba(51,48,43,.08);
+  position:relative;overflow:hidden;transition:transform .5s ease,box-shadow .5s ease;
+  display:flex;flex-direction:column;
 }
-.book:hover{transform:translateY(-8px);border-color:var(--gold)}
-.book::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--scarlet),var(--gold),transparent)}
-.book svg.motif{width:52px;height:52px;margin-bottom:1.4rem}
-.book h3{font-size:1.7rem;color:var(--gold-soft);margin-bottom:.35rem}
-.book .genre{font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);font-family:'Cinzel',serif;margin-bottom:1.1rem}
-.book p.phrase{font-style:italic;color:var(--cream);margin-bottom:1.1rem}
+.book:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(51,48,43,.15)}
+.book .cover{
+  aspect-ratio:3/4;overflow:hidden;border-radius:3px;margin-bottom:1.4rem;
+  border:1px solid rgba(51,48,43,.1);background:var(--paper2);
+}
+.book .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.book:hover .cover img{transform:scale(1.04)}
+.book h3{font-size:1.55rem;color:var(--ink)}
+.book .genre{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);font-family:'Cinzel',serif;margin:.3rem 0 1rem}
+.book p.phrase{font-style:italic;margin-bottom:.9rem}
 .book p.phrase::before{content:"« "}.book p.phrase::after{content:" »"}
-.book p.desc{font-size:1rem;color:var(--gold-soft);opacity:.9}
+.book p.desc{font-size:1rem;color:var(--ink-soft);flex:1}
 .book a.buy{
-  display:inline-block;margin-top:1.5rem;font-family:'Cinzel',serif;font-size:.72rem;
+  display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:.72rem;
   letter-spacing:.25em;text-transform:uppercase;border:1px solid var(--gold);
-  padding:.65rem 1.4rem;color:var(--gold);transition:all .4s;
+  padding:.65rem 1.4rem;color:var(--gold);transition:all .4s;align-self:flex-start;
 }
-.book a.buy:hover{background:var(--gold);color:var(--bg)}
+.book a.buy:hover{background:var(--gold);color:var(--paper)}
+.book.b-sonho{border-top:5px solid var(--dark)}
+.book.b-luzes{border-top:5px solid var(--blue)}
+.book.b-saudade{border-top:5px solid var(--lav)}
+.book.b-bota{border-top:5px solid var(--pink)}
 
-/* ---------- PORTA (a divisão secreta) ---------- */
-#porta{text-align:center}
-#porta p.lead{max-width:56ch;margin:1.4rem auto 0;color:var(--gold-soft)}
-.door-stage{margin:4rem auto 0;perspective:1200px;display:flex;justify-content:center}
-.door{
-  position:relative;width:190px;height:280px;cursor:pointer;
+/* ---------- PORTA (a divisão secreta — no escuro) ---------- */
+#porta{
+  max-width:none;background:var(--dark);color:#E8DCC8;
+  text-align:center;
 }
+#porta .room-label{color:var(--yellow)}
+#porta .room-label::after{background:linear-gradient(90deg,var(--yellow),transparent)}
+#porta .room-label::before{background:linear-gradient(-90deg,var(--yellow),transparent)}
+#porta h2{font-size:clamp(1.8rem,4vw,2.6rem);font-style:italic}
+#porta p.lead{max-width:56ch;margin:1.4rem auto 0;color:#D8CBB2}
+.door-stage{margin:4rem auto 0;perspective:1200px;display:flex;justify-content:center}
+.door{position:relative;width:190px;height:280px;cursor:pointer}
 .door .frame{position:absolute;inset:-8px;border:2px solid var(--gold);border-radius:100px 100px 4px 4px;opacity:.7}
 .door .panel{
   position:absolute;inset:0;border-radius:100px 100px 4px 4px;
-  background:linear-gradient(160deg,#2a2219,#1c1712);
-  border:1px solid rgba(176,141,74,.5);
+  background:linear-gradient(160deg,#2a2219,#1c1712);border:1px solid rgba(169,133,61,.6);
   transform-origin:left center;transition:transform 1.6s cubic-bezier(.7,0,.3,1);
   box-shadow:inset 0 0 40px rgba(0,0,0,.6);
 }
@@ -135,73 +156,80 @@ section{position:relative;z-index:2;padding:9rem 2rem;max-width:1100px;margin:0 
 }
 .door.open .panel{transform:rotateY(-105deg)}
 .door.open .mist{opacity:1}
-.secret{
-  max-height:0;overflow:hidden;opacity:0;transition:max-height 1.8s ease,opacity 1.8s ease,margin 1.8s ease;
-  margin:0 auto;max-width:60ch;
-}
-.secret.show{max-height:600px;opacity:1;margin-top:3rem}
-.secret .elefante{width:110px;margin:0 auto 1.4rem;display:block}
+.secret{max-height:0;overflow:hidden;opacity:0;transition:max-height 1.8s ease,opacity 1.8s ease,margin 1.8s ease;margin:0 auto;max-width:60ch}
+.secret.show{max-height:700px;opacity:1;margin-top:3rem}
+.secret img.elefante{width:120px;margin:0 auto 1.4rem;display:block}
 .secret h3{font-style:italic;font-size:1.8rem;color:var(--yellow);font-weight:400}
-.secret p{color:var(--gold-soft);margin-top:1rem}
-.secret .lilas{color:var(--lilac);font-style:italic}
-.door-hint{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin-top:1.6rem}
+.secret p{color:#D8CBB2;margin-top:1rem}
+.secret .lilac{color:#B9A7D9;font-style:italic}
+.door-hint{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rose,#C09A94);margin-top:1.6rem;color:#C09A94}
 
-/* ---------- BERÇO (histórias para miúdos) ---------- */
-#frase-berco blockquote{
-  font-size:clamp(1.5rem,3.4vw,2.3rem);font-style:italic;font-weight:400;
-  color:var(--cream);max-width:26ch;line-height:1.5;
+/* ---------- BERÇO ---------- */
+#berco{
+  max-width:none;
+  background:
+    linear-gradient(180deg,rgba(246,241,232,.94),rgba(246,241,232,.88)),
+    url('images/Fundo-rosas.png') center/cover fixed;
 }
-#frase-berco .who{color:var(--gold);font-size:1rem;margin-top:1.4rem;font-style:normal;letter-spacing:.1em}
+#berco .inner{max-width:1100px;margin:0 auto;padding:0}
+#berco blockquote{
+  font-size:clamp(1.5rem,3.4vw,2.3rem);font-style:italic;font-weight:400;
+  max-width:26ch;line-height:1.5;
+}
+#berco .who{color:var(--gold);font-size:1rem;margin-top:1.4rem;font-style:normal;letter-spacing:.1em}
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:4rem}
-.quote{border-left:2px solid var(--gold);padding-left:1.4rem}
-.quote p{font-style:italic;color:var(--gold-soft)}
+.quote{background:rgba(253,250,244,.75);border-left:3px solid var(--pink);padding:1.4rem;border-radius:0 4px 4px 0}
+.quote p{font-style:italic}
 .quote p::before{content:"« "}.quote p::after{content:" »"}
-.quote span{display:block;margin-top:.7rem;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);font-family:'Cinzel',serif}
+.quote span{display:block;margin-top:.7rem;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--lav);font-family:'Cinzel',serif}
 
 /* ---------- CADEIRA (poesia) ---------- */
-#cadeira .fog-room{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#cadeira .fog-room .fog{opacity:.16}
-.poem{
+#cadeira .poem{
   max-width:52ch;margin:0 auto;text-align:center;
-  font-size:clamp(1.2rem,2.6vw,1.7rem);font-style:italic;line-height:2;
+  font-size:clamp(1.2rem,2.6vw,1.7rem);font-style:italic;line-height:2;color:var(--ink);
 }
 .poem + .poem{margin-top:4.5rem}
-.poem .src{color:var(--rose);font-size:.85rem;font-style:normal;letter-spacing:.2em;text-transform:uppercase;font-family:'Cinzel',serif;margin-top:1.2rem}
+.poem .src{color:var(--lav);font-size:.85rem;font-style:normal;letter-spacing:.2em;text-transform:uppercase;font-family:'Cinzel',serif;margin-top:1.2rem}
 
 /* ---------- JANELA (ilustração) ---------- */
-#janela{
-  max-width:none;padding:9rem 0;
-}
+#janela{max-width:none;padding:9rem 0}
 #janela .inner{max-width:1100px;margin:0 auto;padding:0 2rem}
-.wall{
-  margin-top:3rem;padding:5rem 2rem;
-  background:linear-gradient(170deg,#241d18,#1c1712);
-  border-top:1px solid rgba(192,154,148,.25);border-bottom:1px solid rgba(192,154,148,.25);
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:3rem;padding:0 2rem}
+.frames figure{
+  border:10px solid #fff;outline:1px solid rgba(51,48,43,.15);
+  box-shadow:0 12px 28px rgba(51,48,43,.14);background:var(--paper2);
+  overflow:hidden;position:relative;transition:transform .5s ease;
 }
-.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.4rem;max-width:1100px;margin:0 auto}
-.frame-card{
-  border:10px solid #2e2620;outline:1px solid rgba(176,141,74,.4);
-  background:#141009;aspect-ratio:4/5;position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;transition:transform .5s ease;
+.frames figure:hover{transform:scale(1.03) rotate(-.6deg)}
+.frames img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.frames figcaption{font-size:.95rem;color:var(--ink-soft);text-align:center;padding:.8rem .5rem;background:#fff}
+#janela .note{max-width:60ch;margin:2.6rem auto 0;text-align:center;color:var(--ink-soft);font-style:italic;padding:0 2rem}
+.concursos{max-width:1100px;margin:5rem auto 0;padding:0 2rem}
+.concursos h3{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);text-align:center;margin-bottom:2rem}
+.concursos .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.concursos figure{
+  border:10px solid #fff;outline:1px solid rgba(51,48,43,.15);
+  box-shadow:0 12px 28px rgba(51,48,43,.14);overflow:hidden;background:var(--paper2);
 }
-.frame-card:hover{transform:scale(1.03) rotate(-.5deg)}
-.frame-card span{color:#5a4f42;font-style:italic;font-size:1rem;text-align:center;padding:1rem}
-#janela .note{max-width:60ch;margin:2.6rem auto 0;text-align:center;color:var(--gold-soft);font-style:italic}
+.concursos img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .8s ease}
+.concursos figure:hover img{transform:scale(1.05)}
+.concursos figcaption{font-size:.9rem;color:var(--ink-soft);text-align:center;padding:.7rem;background:#fff}
 
 /* ---------- CÉU ---------- */
-#ceu{min-height:90vh;display:flex;flex-direction:column;justify-content:center;text-align:center;max-width:100%}
-#ceu h2{font-size:clamp(1.9rem,4.4vw,3rem);font-style:italic;font-weight:400;color:var(--cream)}
-#ceu .bio{max-width:56ch;margin:2.2rem auto 0;color:var(--gold-soft);font-size:1.15rem}
+#ceu{min-height:85vh;display:flex;flex-direction:column;justify-content:center;text-align:center;max-width:100%}
+#ceu h2{font-size:clamp(1.9rem,4.4vw,3rem);font-style:italic;font-weight:400}
+#ceu .bio{max-width:56ch;margin:2.2rem auto 0;color:var(--ink-soft);font-size:1.15rem}
 #ceu .contact{margin-top:3.2rem}
 #ceu .contact a{
   font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;
   border:1px solid var(--gold);padding:.9rem 2.2rem;color:var(--gold);transition:all .4s;
 }
-#ceu .contact a:hover{background:var(--gold);color:var(--bg)}
+#ceu .contact a:hover{background:var(--gold);color:var(--paper)}
 footer{
-  position:relative;z-index:2;text-align:center;padding:3.5rem 2rem 4.5rem;
-  color:var(--rose);font-style:italic;
+  position:relative;z-index:2;background:var(--dark);color:#C09A94;text-align:center;
+  padding:3.5rem 2rem 4.5rem;font-style:italic;
 }
+footer .selo{width:70px;margin:0 auto 1.4rem;display:block;opacity:.9}
 footer .fim{font-family:'Cinzel',serif;letter-spacing:.4em;text-transform:uppercase;font-size:.75rem;color:var(--gold);margin-bottom:1rem}
 footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font-style:normal}
 @media(max-width:700px){
@@ -218,15 +246,14 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
 
 <header>
   <div class="wordmark">
-    <!-- libelinha: logo -->
     <svg viewBox="0 0 100 100" fill="none" aria-label="Libelinha">
-      <g stroke="#B08D4A" stroke-width="2" stroke-linecap="round">
+      <g stroke="#8B7CA6" stroke-width="2" stroke-linecap="round">
         <line x1="50" y1="30" x2="50" y2="82"/>
-        <circle cx="50" cy="22" r="6" fill="#17130F"/>
+        <circle cx="50" cy="22" r="6" fill="#F6F1E8"/>
         <path d="M47 34 Q30 12 14 10 Q24 30 46 40" stroke="#7FB5A6" stroke-width="1.6"/>
         <path d="M53 34 Q70 12 86 10 Q76 30 54 40" stroke="#7FB5A6" stroke-width="1.6"/>
-        <path d="M46 44 Q28 34 12 38 Q26 52 46 50" stroke="#8B7CA6" stroke-width="1.6"/>
-        <path d="M54 44 Q72 34 88 38 Q74 52 54 50" stroke="#8B7CA6" stroke-width="1.6"/>
+        <path d="M46 44 Q28 34 12 38 Q26 52 46 50" stroke="#E5A0AC" stroke-width="1.6"/>
+        <path d="M54 44 Q72 34 88 38 Q74 52 54 50" stroke="#E5A0AC" stroke-width="1.6"/>
       </g>
     </svg>
     <div>
@@ -253,15 +280,15 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
 
 <!-- I · CHÃO -->
 <section id="chao">
-  <div class="fog fog-a"></div><div class="fog fog-b"></div><div class="fog fog-c"></div>
+  <div class="wash wash-a"></div><div class="wash wash-b"></div><div class="wash wash-c"></div>
   <svg class="libelinha-hero" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-    <g stroke="#B08D4A" stroke-width="1.6" stroke-linecap="round">
+    <g stroke="#8B7CA6" stroke-width="1.6" stroke-linecap="round">
       <line x1="50" y1="30" x2="50" y2="82"/>
-      <circle cx="50" cy="22" r="6" fill="#17130F"/>
+      <circle cx="50" cy="22" r="6" fill="#F6F1E8"/>
       <path d="M47 34 Q30 12 14 10 Q24 30 46 40" stroke="#7FB5A6" stroke-width="1.3"/>
       <path d="M53 34 Q70 12 86 10 Q76 30 54 40" stroke="#7FB5A6" stroke-width="1.3"/>
-      <path d="M46 44 Q28 34 12 38 Q26 52 46 50" stroke="#8B7CA6" stroke-width="1.3"/>
-      <path d="M54 44 Q72 34 88 38 Q74 52 54 50" stroke="#8B7CA6" stroke-width="1.3"/>
+      <path d="M46 44 Q28 34 12 38 Q26 52 46 50" stroke="#E5A0AC" stroke-width="1.3"/>
+      <path d="M54 44 Q72 34 88 38 Q74 52 54 50" stroke="#E5A0AC" stroke-width="1.3"/>
     </g>
   </svg>
   <h1 class="reveal">Sempre que conto, tudo fica em silêncio.</h1>
@@ -276,14 +303,8 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
   <h2 class="reveal" style="font-size:clamp(1.8rem,4vw,2.8rem);font-style:italic">Os livros</h2>
   <div class="books">
 
-    <article class="book reveal">
-      <svg class="motif" viewBox="0 0 60 60" fill="none" stroke="#B08D4A" stroke-width="1.5">
-        <circle cx="30" cy="26" r="20"/>
-        <line x1="30" y1="26" x2="30" y2="13"/><line x1="30" y1="26" x2="39" y2="30"/>
-        <path d="M10 26 h4 M46 26 h4 M30 6 v4 M30 46 v4" />
-        <path d="M22 42 Q30 52 38 42 Q34 46 30 46 Q26 46 22 42Z" stroke="#A3272C"/>
-        <path d="M8 20 Q2 30 8 40 M52 20 Q58 30 52 40" stroke="#7FB5A6" stroke-width="1"/>
-      </svg>
+    <article class="book b-sonho reveal">
+      <div class="cover"><img src="images/Sonho-dos-mortos.jpg" alt="Capa de O sonho dos mortos" loading="lazy" onerror="this.style.display='none'"></div>
       <h3>O sonho dos mortos</h3>
       <div class="genre">Ficção literária · 2026</div>
       <p class="phrase">Este livro não pede respostas. Pede presença.</p>
@@ -291,34 +312,17 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
       <a class="buy" href="#" title="Substituir pelo link da loja">Comprar</a>
     </article>
 
-    <article class="book reveal">
-      <svg class="motif" viewBox="0 0 60 60" fill="none" stroke="#7FB5A6" stroke-width="1.5" stroke-linecap="round">
-        <line x1="18" y1="8" x2="10" y2="26"/><line x1="30" y1="6" x2="22" y2="24"/><line x1="42" y1="8" x2="34" y2="26"/>
-        <circle cx="10" cy="34" r="2.4" fill="#B08D4A" stroke="none"/>
-        <circle cx="24" cy="40" r="2.4" fill="#B08D4A" stroke="none"/>
-        <circle cx="38" cy="34" r="2.4" fill="#B08D4A" stroke="none"/>
-        <circle cx="16" cy="50" r="2.4" fill="#B08D4A" stroke="none"/>
-        <circle cx="44" cy="48" r="2.4" fill="#B08D4A" stroke="none"/>
-      </svg>
+    <article class="book b-luzes reveal">
+      <div class="cover"><img src="images/luzes-da-chuva.jpg" alt="Capa de As luzes da chuva" loading="lazy" onerror="this.style.display='none'"></div>
       <h3>As luzes da chuva</h3>
       <div class="genre">Romance · 2026</div>
       <p class="phrase">Primeiro o chão. Depois o céu.</p>
-      <p class="desc">Três vidas atravessadas pela mesma chuva. Glória, Chico e Graça vivem entre sombras e pequenas revelações — até cada um encontrar o seu caminho de partida.</p>
+      <p class="desc">Glória, Chico e Graça — três vidas atravessadas pela mesma chuva, entre sombras e pequenas revelações, até cada um encontrar o seu caminho.</p>
       <a class="buy" href="#" title="Substituir pelo link da loja">Comprar</a>
     </article>
 
-    <article class="book reveal">
-      <svg class="motif" viewBox="0 0 60 60" fill="none" stroke="#C7D8EC" stroke-width="1.5">
-        <circle cx="30" cy="30" r="5" stroke="#B08D4A"/>
-        <ellipse cx="30" cy="14" rx="4" ry="9"/>
-        <ellipse cx="30" cy="46" rx="4" ry="9"/>
-        <ellipse cx="14" cy="30" rx="9" ry="4"/>
-        <ellipse cx="46" cy="30" rx="9" ry="4"/>
-        <ellipse cx="18" cy="18" rx="8" ry="3.4" transform="rotate(-45 18 18)"/>
-        <ellipse cx="42" cy="18" rx="8" ry="3.4" transform="rotate(45 42 18)"/>
-        <ellipse cx="18" cy="42" rx="8" ry="3.4" transform="rotate(45 18 42)"/>
-        <ellipse cx="42" cy="42" rx="8" ry="3.4" transform="rotate(-45 42 42)"/>
-      </svg>
+    <article class="book b-saudade reveal">
+      <div class="cover"><img src="images/Saudade-flor.jpg" alt="Capa de Saudade é Nome de Flor" loading="lazy" onerror="this.style.display='none'"></div>
       <h3>Saudade é Nome de Flor</h3>
       <div class="genre">Literatura infantil · 2025</div>
       <p class="phrase">O amor encontra sempre o caminho de volta.</p>
@@ -326,14 +330,8 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
       <a class="buy" href="#" title="Substituir pelo link da loja">Comprar</a>
     </article>
 
-    <article class="book reveal">
-      <svg class="motif" viewBox="0 0 60 60" fill="none" stroke-width="1.5">
-        <path d="M10 34 A20 20 0 0 1 50 34 Z" stroke="#7FB5A6"/>
-        <path d="M10 34 A20 20 0 0 0 50 34" stroke="#A3272C" stroke-dasharray="2 4"/>
-        <ellipse cx="24" cy="24" rx="1.6" ry="2.6" fill="#17130F" stroke="none"/>
-        <ellipse cx="34" cy="20" rx="1.6" ry="2.6" fill="#17130F" stroke="none"/>
-        <ellipse cx="30" cy="28" rx="1.6" ry="2.6" fill="#17130F" stroke="none"/>
-      </svg>
+    <article class="book b-bota reveal">
+      <div class="cover"><img src="images/Bota-melancias.PNG" alt="Capa de O que faz uma bota no céu das melancias?" loading="lazy" onerror="this.style.display='none'"></div>
       <h3>O que faz uma bota no céu das melancias?</h3>
       <div class="genre">Literatura infantil · 2026</div>
       <p class="phrase">Ser livre é poder voltar para onde está o meu coração.</p>
@@ -344,11 +342,11 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
   </div>
 </section>
 
-<!-- III · PORTA -->
+<!-- III · PORTA (escuro) -->
 <section id="porta">
-  <div class="room-label reveal" style="justify-content:center">III · Porta</div>
-  <h2 class="reveal" style="font-size:clamp(1.8rem,4vw,2.6rem);font-style:italic">Há divisões que a casa ainda não mostrou</h2>
-  <p class="lead reveal">Algumas portas só se abrem quando deixamos de as procurar. Esta, por exemplo, esconde um livro que ainda não saiu do buraco no tronco.</p>
+  <div class="room-label centered reveal">III · Porta</div>
+  <h2 class="reveal">Há divisões que a casa ainda não mostrou</h2>
+  <p class="lead reveal">Algumas portas só se abrem quando deixamos de as procurar. Esta esconde um livro que ainda não saiu do buraco no tronco.</p>
 
   <div class="door-stage reveal">
     <div class="door" id="secretDoor" role="button" tabindex="0" aria-label="Abrir a porta">
@@ -360,61 +358,40 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
   <div class="door-hint">Toca na porta</div>
 
   <div class="secret" id="secretRoom">
-    <svg class="elefante" viewBox="0 0 120 90" fill="none" aria-hidden="true">
-      <ellipse cx="58" cy="52" rx="30" ry="22" stroke="#E8C34A" stroke-width="2"/>
-      <circle cx="88" cy="36" r="14" stroke="#E8C34A" stroke-width="2"/>
-      <path d="M98 40 Q106 52 100 62" stroke="#E8C34A" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="91" cy="33" r="1.8" fill="#E8C34A"/>
-      <path d="M40 70 L40 82 M52 72 L52 84" stroke="#E8C34A" stroke-width="2" stroke-linecap="round"/>
+    <svg class="elefante" width="140" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+      <ellipse cx="58" cy="52" rx="30" ry="22" stroke="#E3B94E" stroke-width="2"/>
+      <circle cx="88" cy="36" r="14" stroke="#E3B94E" stroke-width="2"/>
+      <path d="M98 40 Q106 52 100 62" stroke="#E3B94E" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="91" cy="33" r="1.8" fill="#E3B94E"/>
+      <path d="M40 70 L40 82 M52 72 L52 84" stroke="#E3B94E" stroke-width="2" stroke-linecap="round"/>
       <path d="M24 30 Q12 12 22 6 Q34 10 30 28" stroke="#B9A7D9" stroke-width="2" stroke-linecap="round" fill="rgba(185,167,217,.12)"/>
       <line x1="24" y1="30" x2="24" y2="56" stroke="#B9A7D9" stroke-width="2" stroke-linecap="round"/>
     </svg>
     <h3>Não penses num elefante amarelo com guarda-chuva lilás.</h3>
     <p>Um livro ainda escondido — sobre um ouriço chamado Picos, um pensamento que cresce cada vez que tentamos ignorá-lo, e a tartaruga que ensina a atravessar a neblina.</p>
-    <p class="lilas">«Eu penso, e depois faço na mesma.» — Gui, 49 anos, a mais radical das redondezas</p>
+    <p class="lilac">«Eu penso, e depois faço na mesma.» — Gui, 49 anos, a mais radical das redondezas</p>
   </div>
 </section>
 
 <!-- IV · BERÇO -->
 <section id="berco">
-  <div class="room-label reveal">IV · Berço</div>
-  <div id="frase-berco" class="reveal">
-    <blockquote>Conto histórias aos miúdos — e, por instantes, o mundo inteiro fica em silêncio.</blockquote>
-    <div class="who">— Marylelin Lelinsky</div>
-  </div>
-  <div class="quotes">
-    <div class="quote reveal">
-      <p>São estrelas, Luís. Cada uma é como o amor a iluminar-te, lá bem do alto.</p>
-      <span>Saudade é Nome de Flor</span>
-    </div>
-    <div class="quote reveal">
-      <p>Às vezes o medo precisa só de um abraço especial para se transformar em coragem.</p>
-      <span>Saudade é Nome de Flor</span>
-    </div>
-    <div class="quote reveal">
-      <p>Ninguém é esquecido, mas também ninguém espera e ninguém fica. Todos seguem o seu caminho.</p>
-      <span>O céu das melancias</span>
-    </div>
-    <div class="quote reveal">
-      <p>Não precisas de te esconder nas pipocas, dragão. Tu és a tua própria luz.</p>
-      <span>O céu das melancias</span>
-    </div>
-    <div class="quote reveal">
-      <p>Nem tudo o que gostamos fica connosco. Algumas coisas precisam de voar livres.</p>
-      <span>Saudade é Nome de Flor</span>
-    </div>
-    <div class="quote reveal">
-      <p>A saudade é só o amor a dizer que ela é importante.</p>
-      <span>Saudade é Nome de Flor</span>
+  <div class="inner">
+    <div class="room-label reveal">IV · Berço</div>
+    <blockquote class="reveal">Conto histórias aos miúdos — e, por instantes, o mundo inteiro fica em silêncio.</blockquote>
+    <div class="who reveal">— Marylelin Lelinsky</div>
+    <div class="quotes">
+      <div class="quote reveal"><p>São estrelas, Luís. Cada uma é como o amor a iluminar-te, lá bem do alto.</p><span>Saudade é Nome de Flor</span></div>
+      <div class="quote reveal"><p>Às vezes o medo precisa só de um abraço especial para se transformar em coragem.</p><span>Saudade é Nome de Flor</span></div>
+      <div class="quote reveal"><p>Ninguém é esquecido, mas também ninguém espera e ninguém fica. Todos seguem o seu caminho.</p><span>O céu das melancias</span></div>
+      <div class="quote reveal"><p>Não precisas de te esconder nas pipocas, dragão. Tu és a tua própria luz.</p><span>O céu das melancias</span></div>
+      <div class="quote reveal"><p>Nem tudo o que gostamos fica connosco. Algumas coisas precisam de voar livres.</p><span>Saudade é Nome de Flor</span></div>
+      <div class="quote reveal"><p>A saudade é só o amor a dizer que ela é importante.</p><span>Saudade é Nome de Flor</span></div>
     </div>
   </div>
 </section>
 
 <!-- V · CADEIRA -->
 <section id="cadeira">
-  <div class="fog-room">
-    <div class="fog fog-a"></div><div class="fog fog-b"></div>
-  </div>
   <div class="room-label reveal">V · Cadeira</div>
   <div class="poem reveal">
     Sinto, mas vivo na camada mais superficial que existe,<br>
@@ -428,7 +405,7 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
     [...] reconstruí depois de enterrar um pouco de mim.
     <div class="src">Alma na neblina · Cova</div>
   </div>
-  <div class="poem reveal" style="color:var(--gold-soft)">
+  <div class="poem reveal" style="color:var(--ink-soft)">
     Era apenas uma menina que sonhava.<br>
     [...] e eu voltava a sonhar, outra e outra vez,<br>
     até que a menina que sonhava deixou de querer acordar.
@@ -441,20 +418,29 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
   <div class="inner">
     <div class="room-label reveal">VI · Janela</div>
     <h2 class="reveal" style="font-size:clamp(1.8rem,4vw,2.6rem);font-style:italic">Ilustração</h2>
+    <p class="note reveal">Desenho e pinto desde sempre — aquarela, paciência e bichos que falam. As capas desta casa são feitas à mão, neste atelier.</p>
   </div>
-  <div class="wall">
-    <div class="frames">
-      <div class="frame-card reveal"><span>ilustração em aquarela<br>— em breve —</span></div>
-      <div class="frame-card reveal"><span>ilustração em aquarela<br>— em breve —</span></div>
-      <div class="frame-card reveal"><span>ilustração em aquarela<br>— em breve —</span></div>
+  <div class="frames">
+    <figure class="reveal"><img src="images/atelier/Ilustracao1.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+    <figure class="reveal"><img src="images/atelier/Ilustracao2.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+    <figure class="reveal"><img src="images/atelier/Ilustracao3.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+    <figure class="reveal"><img src="images/atelier/Ilustracao4.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+    <figure class="reveal"><img src="images/atelier/Ilustracao5.jpg" alt="Ilustração do atelier" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>atelier · aquarela</figcaption></figure>
+  </div>
+  <div class="concursos">
+    <h3 class="reveal">Concursos & percursos</h3>
+    <div class="grid">
+      <figure class="reveal"><img src="images/concursos/matilde-rosa-araujo-01.jpeg" alt="Concurso Matilde Rosa Araújo" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Matilde Rosa Araújo</figcaption></figure>
+      <figure class="reveal"><img src="images/concursos/matilde-rosa-araujo-02.jpeg" alt="Concurso Matilde Rosa Araújo" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Matilde Rosa Araújo</figcaption></figure>
+      <figure class="reveal"><img src="images/concursos/pingo-doce-dragao-01.png" alt="Concurso Pingo Doce — o dragão" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Pingo Doce · o dragão das pipocas</figcaption></figure>
+      <figure class="reveal"><img src="images/concursos/pingo-doce-dragao-02.jpeg" alt="Concurso Pingo Doce — o dragão" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Pingo Doce · o dragão das pipocas</figcaption></figure>
     </div>
-    <p class="note reveal">Desenho e pinto desde sempre. As ilustrações desta casa — capas, bichos, dragões de pipocas — são feitas à mão, com aquarela e paciência.</p>
   </div>
 </section>
 
 <!-- VII · CÉU -->
 <section id="ceu">
-  <div class="room-label reveal" style="justify-content:center">VII · Céu</div>
+  <div class="room-label centered reveal">VII · Céu</div>
   <h2 class="reveal">Se precisares de atravessar a neblina,<br>escreve-me.</h2>
   <p class="bio reveal">Marylelin Lelinsky é uma mulher do Norte. Escreve ficção, poesia e histórias para miúdos; ilustra os seus próprios mundos. Acredita que a saudade é só o amor a dizer que importa — e que todo o chão é uma base para subir.</p>
   <div class="contact reveal">
@@ -463,28 +449,29 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
 </section>
 
 <footer>
+  <img class="selo" src="images/selo-dourado.png" alt="Selo dourado" onerror="this.style.display='none'">
   <div class="fim">Isto não é o fim.</div>
   <div>© 2026 Marylelin Lelinsky · Todos os direitos reservados</div>
   <small>O sonho dos mortos · As luzes da chuva · Saudade é Nome de Flor · O que faz uma bota no céu das melancias?</small>
 </footer>
 
 <script>
-/* luzes da chuva — partículas que caem como luz */
+/* luzes da chuva — cintilação suave em tons de aquarela */
 (function(){
   const c=document.getElementById('luz'),x=c.getContext('2d');
-  let W,H,P=[],colors=['176,141,74','127,181,166','139,124,166','199,216,236'];
+  let W,H,P=[],colors=['169,133,61','127,181,166','139,124,166','229,160,172'];
   function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
   addEventListener('resize',rs);rs();
-  const N=Math.min(90,Math.floor(W/14));
+  const N=Math.min(80,Math.floor(W/16));
   for(let i=0;i<N;i++)P.push(mk(true));
-  function mk(any){return{x:Math.random()*W,y:any?Math.random()*H:-10,r:.6+Math.random()*1.8,
-    s:.12+Math.random()*.35,a:.15+Math.random()*.5,c:colors[Math.random()*colors.length|0],
+  function mk(any){return{x:Math.random()*W,y:any?Math.random()*H:-10,r:.7+Math.random()*2,
+    s:.1+Math.random()*.3,a:.15+Math.random()*.35,c:colors[Math.random()*colors.length|0],
     tw:Math.random()*Math.PI*2,sw:Math.random()*.6-.3}}
   (function loop(){
     x.clearRect(0,0,W,H);
     for(const p of P){
-      p.y+=p.s;p.x+=Math.sin(p.tw+=.01)*p.sw*.3;p.a+= (Math.random()-.5)*.02;
-      p.a=Math.max(.08,Math.min(.6,p.a));
+      p.y+=p.s;p.x+=Math.sin(p.tw+=.01)*p.sw*.3;
+      p.a=Math.max(.08,Math.min(.45,p.a+(Math.random()-.5)*.02));
       if(p.y>H+10)Object.assign(p,mk(false));
       x.beginPath();x.arc(p.x,p.y,p.r,0,7);
       x.fillStyle=`rgba(${p.c},${p.a})`;x.fill();
@@ -493,22 +480,17 @@ footer small{display:block;margin-top:1.4rem;color:#6b5f50;font-size:.85rem;font
   })();
 })();
 
-/* revelar ao rolar */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}
-}),{threshold:.18});
+}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* cômodo ativo */
 const links=[...document.querySelectorAll('#rooms a')];
 const rio=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){
-    links.forEach(l=>l.classList.toggle('active',l.dataset.room===e.target.id));
-  }
+  if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.dataset.room===e.target.id));
 }),{rootMargin:'-45% 0px -45% 0px'});
 document.querySelectorAll('section').forEach(s=>rio.observe(s));
 
-/* a porta secreta */
 const door=document.getElementById('secretDoor'),room=document.getElementById('secretRoom');
 function abrir(){door.classList.toggle('open');room.classList.toggle('show')}
 door.addEventListener('click',abrir);
